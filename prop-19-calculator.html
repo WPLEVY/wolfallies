@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="Will Proposition 19 reassess your inherited California property? Free calculator estimates your new property tax bill under Prop 19, and shows the cost of keeping vs selling." />
   <meta name="twitter:image" content="https://wolfallies.com/william-plevy-photo.jpg" />
   <meta name="author" content="William B. Plevy" /> />
-  <meta name="last-modified" content="2026-06-23">
+  <meta name="last-modified" content="2026-11-18">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -205,11 +205,16 @@
       </select>
     </div>
     
+    <p style="font-size:0.82rem;color:var(--stone);font-weight:300;line-height:1.65;margin:0.5rem 0 1.25rem;"><strong>Important eligibility requirements:</strong> A qualifying family-home transfer generally requires the eligible transferee to establish the home as a principal residence and apply for the homeowners' or disabled veterans' exemption within one year. A separate parent-child exclusion claim, Form BOE-19-P, is generally due within three years of transfer or before a subsequent transfer to a third party, whichever is earlier. Late filings may affect the period for which relief is available. An eligible child who later stops using the property as a principal residence may lose the continuing exclusion. See the BOE's official <a href="https://www.boe.ca.gov/proptaxes/prop19.htm" rel="noopener" style="color:var(--sage);">Proposition 19 filing guidance</a>.</p>
     <button class="calc-btn" onclick="calculate()">Calculate Impact →</button>
   </div>
 
   <div class="results" id="results">
     <div class="results-title">Your Estimate</div>
+    <div class="result-row">
+      <span class="result-label">Estimated taxable value after transfer</span>
+      <span class="result-value" id="r-taxable">, </span>
+    </div>
     <div class="result-row">
       <span class="result-label">Annual property tax before death</span>
       <span class="result-value" id="r-old">, </span>
@@ -238,6 +243,7 @@
       <div class="verdict-title">What This Means</div>
       <div class="verdict-text" id="r-verdict">, </div>
     </div>
+    <p style="font-size:0.8rem;color:var(--stone);font-weight:300;line-height:1.65;margin-top:1rem;"><strong>How this estimate was calculated:</strong> We compare the property's estimated fair market value with the parent's factored base-year value plus the applicable Proposition 19 adjustment. When the exclusion applies, value above that threshold is generally added to the transferred taxable value. The annual property-tax estimate uses an illustrative 1.1% rate and does not calculate parcel-specific assessments or exemptions.</p>
   </div>
 
   <h2>How This <em>Calculator Works</em></h2>
@@ -257,9 +263,9 @@
   </div>
 
   <div class="cta-box">
-    <div class="cta-title">Want a full property valuation?</div>
-    <p class="cta-text">Wolf Allies connects you with a California specialist who can give you a no-cost market analysis and help you make the decision with full information.</p>
-    <a href="/property-transition-assessment?src=prop19-calculator" class="cta-btn">Discuss Your Results With a Specialist →</a>
+    <div class="cta-title">Deciding whether to keep or sell?</div>
+    <p class="cta-text">Request a valuation from a Wolf Allies specialist to see what the property could sell for, then compare that against the cost of keeping it, using the estimate above.</p>
+    <a href="/property-transition-assessment?src=prop19-calculator" class="cta-btn">Request a Valuation →</a>
   </div>
 </div>
 
@@ -283,6 +289,7 @@ function calculate() {
   }
 
   if (relationship !== 'parent-child' || parentPrimaryResidence !== 'yes') {
+    document.getElementById('r-taxable').textContent = '';
     document.getElementById('r-old').textContent = '';
     document.getElementById('r-new').textContent = '';
     document.getElementById('r-increase').textContent = '';
@@ -314,6 +321,7 @@ function calculate() {
       verdict = `Moving in as your primary residence within 12 months fully preserves your parent's low property tax basis. Your annual property tax remains approximately <strong>$${Math.round(newTax).toLocaleString()}</strong>. This is the optimal Prop 19 outcome.`;
     }
   } else if (status === 'sell') {
+    newAssessed = assessed;
     newTax = oldTax;
     verdict = `Since you're planning to sell, Prop 19 reassessment generally doesn't affect you directly, the property typically sells before a new property tax bill would apply to you. The eventual sale is governed by separate rules, including your income-tax basis in the property, not by Prop 19.`;
   } else {
@@ -322,6 +330,7 @@ function calculate() {
     verdict = `Keeping the property without making it your primary residence generally triggers full Prop 19 reassessment to current market value. Your new annual property tax is approximately <strong>$${Math.round(newTax).toLocaleString()}.</strong> An increase of <strong>$${Math.round(newTax - oldTax).toLocaleString()}</strong> per year, or about <strong>$${Math.round((newTax - oldTax) / 12).toLocaleString()}</strong> per month. Over 5 years that adds up to <strong>$${Math.round((newTax - oldTax) * 5).toLocaleString()}</strong> in additional property tax. Over 10 years it reaches <strong>$${Math.round((newTax - oldTax) * 10).toLocaleString()}</strong>. Whether keeping or selling makes more sense depends on more than property tax alone, consider your full financial picture before deciding.`;
   }
   
+  document.getElementById('r-taxable').textContent = '$' + Math.round(newAssessed).toLocaleString();
   document.getElementById('r-old').textContent = '$' + Math.round(oldTax).toLocaleString();
   document.getElementById('r-new').textContent = '$' + Math.round(newTax).toLocaleString();
   const increase = newTax - oldTax;

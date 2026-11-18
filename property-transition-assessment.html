@@ -288,8 +288,8 @@
       <div class="success-icon">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="#5c6b52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
-      <h2 class="success-title" id="success-title">You're all set.</h2>
-      <p class="success-text" id="success-text">A specialist with deep experience in estate and trust transactions will typically call you within a few hours.</p>
+      <h2 class="success-title" id="success-title">Request received.</h2>
+      <p class="success-text" id="success-text">We have your request. A Wolf Allies specialist will typically call you within a few hours during business hours.</p>
     </div>
   </div>
 </div>
@@ -317,6 +317,28 @@
     [step1, step2, step3, stepQuick].forEach(s => s.style.display = 'none');
   }
 
+  function showError(msg, anchor) {
+    let el = document.getElementById('form-error');
+    if (!el) {
+      el = document.createElement('p');
+      el.id = 'form-error';
+      el.setAttribute('role', 'alert');
+      el.style.cssText = 'color:#a05c3b;font-size:0.85rem;line-height:1.5;margin:0.75rem 0;';
+    }
+    el.textContent = msg;
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(el, anchor);
+  }
+  function clearError() { const el = document.getElementById('form-error'); if (el) el.remove(); }
+  function validPhone(p) { return p.replace(/\D/g, '').length >= 10; }
+  function validEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+  async function postLead(payload) {
+    try {
+      const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
+      return res.ok;
+    } catch (err) { return false; }
+  }
+  const FAIL_MSG = "Something went wrong and your request may not have been received. Please try again, or email william@wolfallies.com.";
+
   function sendSilent(payload) {
     // Fire-and-forget partial capture. Never blocks the UI, never shown to the visitor.
     try {
@@ -340,7 +362,7 @@
     const city = document.getElementById('city').value.trim();
     const situation = document.getElementById('situation').value;
     const role = document.getElementById('role').value;
-    if (!city || !situation || !role) { alert('Please fill in all fields.'); return; }
+    clearError(); if (!city || !situation || !role) { showError('Please fill in all fields.', this); return; }
     hideAllSteps();
     if (DECISION_ENGINE_SITUATIONS.includes(situation)) {
       step2.style.display = 'block';
@@ -357,7 +379,7 @@
     const city = document.getElementById('city').value.trim();
     const situation = document.getElementById('situation').value;
     const role = document.getElementById('role').value;
-    if (!city || !situation || !role) { alert('Please fill in your city, situation, and role first.'); return; }
+    clearError(); if (!city || !situation || !role) { showError('Please fill in your city, situation, and role first.', this); return; }
     hideAllSteps();
     stepQuick.style.display = 'block';
     setProgress(3);
@@ -381,7 +403,7 @@
     const propertyValue = document.getElementById('property-value').value;
     const heirAgreement = document.getElementById('heir-agreement').value;
     if (!trustStatus || !primaryResidence || !propertyValue || !heirAgreement) {
-      alert('Please answer all four questions.');
+      showError('Please answer all four questions.', this);
       return;
     }
     const situation = document.getElementById('situation').value;
@@ -466,8 +488,9 @@
 
   document.getElementById('email-rec-btn').addEventListener('click', async function() {
     const email = document.getElementById('rec-email').value.trim();
-    if (!email) { alert('Please enter an email address.'); return; }
+    clearError(); if (!validEmail(email)) { showError('Please enter a valid email address.', this); return; }
     const btn = this;
+    btn.dataset.label = btn.textContent;
     btn.textContent = 'Sending...';
     btn.disabled = true;
     const payload = Object.assign({ status: 'complete', path: 'email_recommendation', email }, basePayload(), {
@@ -478,9 +501,10 @@
       recommendation_key: step3.dataset.recommendationKey || '',
       recommendation_text: step3.dataset.recommendationText || ''
     });
-    try { await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) }); } catch (err) {}
-    document.getElementById('success-title').textContent = 'On its way.';
-    document.getElementById('success-text').textContent = "We've sent your recommendation to " + email + ". Check your inbox in the next few minutes.";
+    const ok = await postLead(payload);
+    if (!ok) { btn.textContent = btn.dataset.label; btn.disabled = false; showError(FAIL_MSG, btn); return; }
+    document.getElementById('success-title').textContent = 'Request received.';
+    document.getElementById('success-text').textContent = "We have your request and will email your recommendation to " + email + ". If you do not see it within a day, check your spam folder or write to william@wolfallies.com. You can also copy it from the previous screen.";
     hideAllSteps();
     successState.style.display = 'block';
   });
@@ -489,8 +513,9 @@
     const fname = document.getElementById('fname').value.trim();
     const lname = document.getElementById('lname').value.trim();
     const phone = document.getElementById('phone').value.trim();
-    if (!fname || !lname || !phone) { alert('Please fill in your name and phone number.'); return; }
+    clearError(); if (!fname || !lname || !validPhone(phone)) { showError('Please enter your first and last name and a phone number with area code.', this); return; }
     const btn = this;
+    btn.dataset.label = btn.textContent;
     btn.textContent = 'Connecting...';
     btn.disabled = true;
     const heardAbout = document.getElementById('heard-about').value || 'not_specified';
@@ -502,9 +527,10 @@
       recommendation_key: step3.dataset.recommendationKey || '',
       recommendation_text: step3.dataset.recommendationText || ''
     });
-    try { await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) }); } catch (err) {}
-    document.getElementById('success-title').textContent = "You're all set.";
-    document.getElementById('success-text').textContent = 'A specialist with deep experience in estate and trust transactions will typically call you within a few hours.';
+    const ok = await postLead(payload);
+    if (!ok) { btn.textContent = btn.dataset.label; btn.disabled = false; showError(FAIL_MSG, btn); return; }
+    document.getElementById('success-title').textContent = 'Request received.';
+    document.getElementById('success-text').textContent = 'We have your request. A Wolf Allies specialist will typically call you within a few hours during business hours.';
     hideAllSteps();
     successState.style.display = 'block';
   });
@@ -513,15 +539,17 @@
     const fname = document.getElementById('q-fname').value.trim();
     const lname = document.getElementById('q-lname').value.trim();
     const phone = document.getElementById('q-phone').value.trim();
-    if (!fname || !lname || !phone) { alert('Please fill in your name and phone number.'); return; }
+    clearError(); if (!fname || !lname || !validPhone(phone)) { showError('Please enter your first and last name and a phone number with area code.', this); return; }
     const btn = this;
+    btn.dataset.label = btn.textContent;
     btn.textContent = 'Connecting...';
     btn.disabled = true;
     const heardAbout = document.getElementById('q-heard-about').value || 'not_specified';
     const payload = Object.assign({ status: 'complete', path: 'quick_referral', name: fname + ' ' + lname, phone, self_reported_source: heardAbout }, basePayload());
-    try { await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) }); } catch (err) {}
-    document.getElementById('success-title').textContent = "You're all set.";
-    document.getElementById('success-text').textContent = 'A specialist with deep experience in estate and trust transactions will typically call you within a few hours.';
+    const ok = await postLead(payload);
+    if (!ok) { btn.textContent = btn.dataset.label; btn.disabled = false; showError(FAIL_MSG, btn); return; }
+    document.getElementById('success-title').textContent = 'Request received.';
+    document.getElementById('success-text').textContent = 'We have your request. A Wolf Allies specialist will typically call you within a few hours during business hours.';
     hideAllSteps();
     successState.style.display = 'block';
   });

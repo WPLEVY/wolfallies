@@ -289,7 +289,7 @@
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="#5c6b52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
       <h2 class="success-title" id="success-title">Request received.</h2>
-      <p class="success-text" id="success-text">We have your request. A Wolf Allies specialist will typically call you within a few hours during business hours.</p>
+      <p class="success-text" id="success-text">We received your request for a specialist introduction.</p>
     </div>
   </div>
 </div>
@@ -530,7 +530,7 @@
     const ok = await postLead(payload);
     if (!ok) { btn.textContent = btn.dataset.label; btn.disabled = false; showError(FAIL_MSG, btn); return; }
     document.getElementById('success-title').textContent = 'Request received.';
-    document.getElementById('success-text').textContent = 'We have your request. A Wolf Allies specialist will typically call you within a few hours during business hours.';
+    document.getElementById('success-text').textContent = 'We received your request for a specialist introduction.';
     hideAllSteps();
     successState.style.display = 'block';
   });
@@ -549,7 +549,7 @@
     const ok = await postLead(payload);
     if (!ok) { btn.textContent = btn.dataset.label; btn.disabled = false; showError(FAIL_MSG, btn); return; }
     document.getElementById('success-title').textContent = 'Request received.';
-    document.getElementById('success-text').textContent = 'We have your request. A Wolf Allies specialist will typically call you within a few hours during business hours.';
+    document.getElementById('success-text').textContent = 'We received your request for a specialist introduction.';
     hideAllSteps();
     successState.style.display = 'block';
   });

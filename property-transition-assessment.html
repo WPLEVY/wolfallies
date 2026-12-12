@@ -438,14 +438,14 @@
       legalKey = 'trust_admin';
       legalText = "Based on what you've shared, this sounds like Trust Administration rather than probate. As successor trustee, you can typically move forward with selling once you have your Certification of Trust, without needing probate court involvement.";
     } else if (primaryResidence === 'yes' && propertyValue === 'under750') {
-      legalKey = 'ab2016_eligible';
-      legalText = "Based on what you've shared, you likely qualify for California's simplified small estate process under AB 2016, since this was the decedent's primary residence valued at or under $750,000. This can help you avoid full probate court proceedings.";
+      legalKey = 'uncertain';
+      legalText = "A simplified California court petition may be available for a qualifying California primary residence if the owner died on or after April 1, 2025 and the appraised value is $750,000 or less. Your answers don't establish eligibility. Ask a probate attorney to confirm whether this or another transfer procedure applies.";
     } else if (primaryResidence === 'yes' && (propertyValue === '750to1.5m' || propertyValue === 'over1.5m')) {
-      legalKey = 'full_probate_primary';
-      legalText = "Based on what you've shared, full probate is likely required, since the property's value is above California's $750,000 threshold for the simplified process. A probate attorney should be your next call before listing the property.";
+      legalKey = 'uncertain';
+      legalText = "If the appraised value exceeds the applicable limit, California's simplified primary-residence petition is not available. Your estimate alone doesn't establish whether formal probate is required. A probate attorney can check the applicable limit and other transfer options.";
     } else if (primaryResidence === 'no') {
-      legalKey = 'full_probate_non_primary';
-      legalText = "Because this wasn't the decedent's primary residence, it likely doesn't qualify for California's simplified small-estate process regardless of value. Full probate, or a personal property affidavit for smaller estates, may apply. An attorney can confirm which path fits your situation.";
+      legalKey = 'uncertain';
+      legalText = "California's simplified primary-residence petition does not apply to a property that wasn't the decedent's primary residence. Another transfer process may still be available. A probate attorney can confirm which options apply before you list the property.";
     } else {
       legalKey = 'uncertain';
       legalText = "Based on what you've shared, we can't be fully certain yet whether this requires full probate or qualifies for a simplified process. An attorney can confirm this quickly with a few more details.";

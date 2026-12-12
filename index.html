@@ -1432,12 +1432,12 @@
       }
     });
 
-    step2SkipBtn.addEventListener('click', function() {
+    step2SkipBtn.addEventListener('click', async function() {
       const { city, situation, role } = getStep2Basics();
       if (!city || !situation || !role) { alert('Please fill in your city, situation, and role first.'); return; }
       const confirmed = confirm('Skip the recommendation and connect you with a specialist now?');
       if (!confirmed) return;
-      submitFinal({ path: 'quick_referral' });
+      await submitFinal({ path: 'quick_referral' }, this, 'Connecting…');
     });
 
     backBtn3.addEventListener('click', function() {
@@ -1491,14 +1491,14 @@
         legalKey = 'trust_admin';
         legalText = "Based on what you've shared, this sounds like Trust Administration rather than probate. As successor trustee, you can typically move forward with selling once you have your Certification of Trust, without needing probate court involvement.";
       } else if (primaryResidence === 'yes' && propertyValue === 'under750') {
-        legalKey = 'ab2016_eligible';
-        legalText = "Based on what you've shared, you likely qualify for California's simplified small estate process under AB 2016, since this was the decedent's primary residence valued at or under $750,000. This can help you avoid full probate court proceedings.";
+        legalKey = 'uncertain';
+        legalText = "A simplified California court petition may be available for a qualifying California primary residence if the owner died on or after April 1, 2025 and the appraised value is $750,000 or less. Your answers don't establish eligibility. Ask a probate attorney to confirm whether this or another transfer procedure applies.";
       } else if (primaryResidence === 'yes' && (propertyValue === '750to1.5m' || propertyValue === 'over1.5m')) {
-        legalKey = 'full_probate_primary';
-        legalText = "Based on what you've shared, full probate is likely required, since the property's value is above California's $750,000 threshold for the simplified process. A probate attorney should be your next call before listing the property.";
+        legalKey = 'uncertain';
+        legalText = "If the appraised value exceeds the applicable limit, California's simplified primary-residence petition is not available. Your estimate alone doesn't establish whether formal probate is required. A probate attorney can check the applicable limit and other transfer options.";
       } else if (primaryResidence === 'no') {
-        legalKey = 'full_probate_non_primary';
-        legalText = "Because this wasn't the decedent's primary residence, it likely doesn't qualify for California's simplified small-estate process regardless of value. Full probate, or a personal property affidavit for smaller estates, may apply. An attorney can confirm which path fits your situation.";
+        legalKey = 'uncertain';
+        legalText = "California's simplified primary-residence petition does not apply to a property that wasn't the decedent's primary residence. Another transfer process may still be available. A probate attorney can confirm which options apply before you list the property.";
       } else {
         legalKey = 'uncertain';
         legalText = "Based on what you've shared, we can't be fully certain yet whether this requires full probate or qualifies for a simplified process. An attorney can confirm this quickly with a few more details.";
@@ -1566,24 +1566,59 @@
       }, extra || {});
     }
 
-    async function submitFinal(extra) {
+    let finalSubmissionPending = false;
+
+    function showSubmissionError(button) {
+      const message = document.createElement('p');
+      message.id = 'submission-error';
+      message.className = 'form-subtitle';
+      message.setAttribute('role', 'alert');
+      message.style.marginTop = '0.75rem';
+      message.textContent = "We couldn't confirm your request. Your answers are still here. Please try again.";
+      button.insertAdjacentElement('afterend', message);
+    }
+
+    async function submitFinal(extra, button, pendingLabel) {
+      if (finalSubmissionPending) return;
       const payload = collectFullPayload(extra);
+      const label = button.textContent;
+      const controls = [step2SkipBtn, submitBtn, emailRecBtn, backBtn, backBtn4, step2NextBtn];
+      const disabledBefore = controls.map(control => control.disabled);
+      document.getElementById('submission-error')?.remove();
+      finalSubmissionPending = true;
+      button.textContent = pendingLabel;
+      controls.forEach(control => { control.disabled = true; });
       try {
-        await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
-      } catch (err) { /* fail open, still show success per existing site pattern */ }
-      formState.style.display = 'none';
-      successState.style.display = 'block';
+        const response = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!response.ok) {
+          showSubmissionError(button);
+          return;
+        }
+        const isEmailRequest = extra.path === 'email_recommendation';
+        document.getElementById('success-title').textContent = 'Request received.';
+        document.getElementById('success-text').textContent = isEmailRequest
+          ? 'We received your request to email your recommendation to ' + extra.email + '.'
+          : 'We received your request for a specialist introduction.';
+        document.getElementById('want-more-detail-btn').style.display = extra.path === 'quick_referral' ? 'block' : 'none';
+        formState.style.display = 'none';
+        successState.style.display = 'block';
+      } catch (err) {
+        showSubmissionError(button);
+      } finally {
+        finalSubmissionPending = false;
+        button.textContent = label;
+        controls.forEach((control, i) => { control.disabled = disabledBefore[i]; });
+      }
     }
 
     emailRecBtn.addEventListener('click', async function() {
-      const email = document.getElementById('rec-email').value.trim();
-      if (!email) { alert('Please enter an email address.'); return; }
-      const btn = this;
-      btn.textContent = 'Sending...';
-      btn.disabled = true;
-      await submitFinal({ path: 'email_recommendation', email });
-      document.getElementById('success-title').textContent = 'On its way.';
-      document.getElementById('success-text').textContent = "We've sent your recommendation to " + email + ". Check your inbox in the next few minutes.";
+      const email = document.getElementById('rec-email');
+      if (!email.value.trim() || !email.checkValidity()) { alert('Please enter a valid email address.'); return; }
+      await submitFinal({ path: 'email_recommendation', email: email.value.trim() }, this, 'Sending…');
     });
 
     submitBtn.addEventListener('click', async function() {
@@ -1591,9 +1626,7 @@
       const lname = document.getElementById('lname').value.trim();
       const phone = document.getElementById('phone').value.trim();
       if (!fname || !lname || !phone) { alert('Please fill in your name and phone number.'); return; }
-      submitBtn.textContent = 'Connecting...';
-      submitBtn.disabled = true;
-      await submitFinal({ path: 'connect_specialist' });
+      await submitFinal({ path: 'connect_specialist' }, this, 'Connecting…');
     });
 
     document.getElementById('want-more-detail-btn').addEventListener('click', function() {

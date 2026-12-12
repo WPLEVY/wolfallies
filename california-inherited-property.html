@@ -411,7 +411,7 @@
       </div>
       <div class="form-group"><label>Phone</label><input type="tel" id="phone" placeholder="(555) 000-0000" /></div>
       <div class="form-group"><label>Property City</label><input type="text" id="city" placeholder="Enter city" /></div>
-      <button class="btn-submit" onclick="submitForm()">Connect Me →</button>
+      <button class="btn-submit" id="submit-btn" onclick="submitForm()">Connect Me →</button>
       <p class="form-privacy">🔒 Not a law firm. Submitting does not create an attorney-client relationship.</p>
     </div>
     <div class="success-state" id="success-state">
@@ -436,12 +436,28 @@ async function submitForm() {
   const c=document.getElementById('city').value.trim();
   const n=document.getElementById('need-type').value;
   if(!f||!l||!p){alert('Please fill in name and phone.');return;}
+  const btn = document.getElementById('submit-btn');
+  if (btn.disabled) return;
+  const idleLabel = btn.textContent;
+  document.getElementById('wa-submission-error')?.remove();
+  btn.textContent = 'Connecting…';
+  btn.disabled = true;
   const payload={timestamp:new Date().toISOString(),name:f+' '+l,phone:p,city:c,need_type:n,source:'california-inherited-property'};
   try {
-    await fetch('https://formspree.io/f/mqeoppoo',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});
-  } catch(e){}
-  document.getElementById('form-state').style.display='none';
-  document.getElementById('success-state').style.display='block';
+    const response = await fetch('https://formspree.io/f/mqeoppoo',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});
+    if (!response.ok) throw new Error('Submission was not accepted');
+    document.getElementById('form-state').style.display='none';
+    document.getElementById('success-state').style.display='block';
+  } catch (err) {
+    const error = document.createElement('p');
+    error.id = 'wa-submission-error';
+    error.setAttribute('role', 'alert');
+    error.textContent = "We couldn't confirm your request. Your answers are still here. Please try again.";
+    btn.insertAdjacentElement('afterend', error);
+  } finally {
+    btn.textContent = idleLabel;
+    btn.disabled = false;
+  }
 }
 window.addEventListener('scroll',()=>{document.querySelector('nav').style.boxShadow=window.scrollY>50?'0 2px 20px rgba(26,26,24,0.08)':'none'});
 </script>

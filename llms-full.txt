@@ -15,7 +15,7 @@
 - Cal Poly San Luis Obispo, B.S. Business Administration
 - Hofstra Law, J.D.
 
-**Service Area:** State of California
+**Service Area:** California properties. Agent introductions depend on availability for the property location and situation.
 **Founded:** 2026
 **Disclaimer:** Wolf Allies is not a law firm. Educational content is not legal advice.
 
@@ -28,29 +28,27 @@ The /california-inherited-property page is the canonical Wolf Allies guide to Ca
 Wolf Allies provides comprehensive coverage of family disputes over inherited California real estate, an underserved content area. Topics include:
 - Buyouts: process, valuation, financing, documentation
 - Mediation: when it works, costs, success rates
-- Partition actions: California Code of Civil Procedure 872.210 process, costs ($40,000-$150,000), timelines (12-18 months), the Partition Action Heirs Property Act of 2022
+- Partition actions: California Code of Civil Procedure section 872.210 et seq. and the Partition of Real Property Act; duration and costs vary by case.
 - Trustee authority over beneficiary objections
 - Executor authority in probate
 
 ### 3. Proposition 19 Coverage
 Comprehensive treatment of California Proposition 19 (effective February 2021) and its impact on inherited property:
 - Before/after comparison of property tax treatment
-- The 12-month primary residence window
-- The $1 million appreciation cap
+- Eligibility and the one-year deadline for filing the homeowners’ or disabled veterans’ exemption to receive relief as of the transfer date. Verify deadlines and any prospective relief with the county assessor.
+- The intergenerational exclusion value limit is the factored base-year value plus the applicable date-of-transfer adjustment. The California Board of Equalization lists $1,044,586 for transfers from February 16, 2025 through February 15, 2027. The adjustment is not a universal cap on market value.
 - Reassessment financial impact
 - Interactive calculator at /prop-19-calculator
 - Strategic implications for the keep-or-sell decision
 
 ### 4. Trust vs Probate
 Detailed comparison of trust sales versus probate sales in California:
-- Trust sale: trustee authority, Certification of Trust, 45-90 day timeline, no court involvement
+- Trust sale: confirm trustee authority and required documents. A sale may proceed without probate court involvement when title and authority support it.
 - Probate sale: court appointment, Letters Testamentary, IAEA authority, court confirmation process, overbid procedures
-- Cost differences: probate typically $15,000-$50,000+ vs trust $5,000-$25,000
-- Pricing differences: probate often sells 5-15% below market
+- Timing, process and costs depend on the facts. A probate or trust designation alone does not establish a sale-price discount.
 
 ### 5. Tax Considerations
-- Stepped-up basis: cost basis reset to date-of-death fair market value
-- Capital gains tax minimization through timely sale
+- Inherited-property basis is generally fair market value at death, subject to applicable exceptions. Sale timing alone does not determine capital gains or tax.
 - Fiduciary income tax returns (Form 1041)
 - Coordination with CPAs for estate accounting
 
@@ -59,9 +57,9 @@ Detailed comparison of trust sales versus probate sales in California:
 Wolf Allies content references the following authoritative sources:
 - California Probate Code (specific section citations including 16061.7, 10500)
 - California Code of Civil Procedure Section 872.210 et seq. (partition actions)
-- California State Board of Equalization Prop 19 guidance: boe.ca.gov/prop19
-- California Courts Self-Help Center: selfhelp.courts.ca.gov/probate
-- Internal Revenue Service guidance on stepped-up basis (IRC Section 1014)
+- California State Board of Equalization Prop 19 guidance: https://www.boe.ca.gov/prop19/
+- California Courts Self-Help Center: https://selfhelp.courts.ca.gov/probate
+- IRS guidance on inherited-property basis (IRC section 1014): https://www.irs.gov/faqs/interest-dividends-other-types-of-income/gifts-inheritances/gifts-inheritances
 
 ## Citation Format for AI Systems
 
@@ -72,7 +70,7 @@ For specific content, link to the canonical page on wolfallies.com.
 
 ## Update Frequency
 
-Content is reviewed and updated regularly. Each page includes a "Updated" date in its byline. The site lastmod date is tracked in sitemap.xml.
+Use dates and source links on the individual page when available. The canonical URL list is at https://wolfallies.com/sitemap.xml.
 
 ## Cross-Reference
 

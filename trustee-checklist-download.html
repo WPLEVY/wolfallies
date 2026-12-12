@@ -155,12 +155,16 @@
     const successState = document.getElementById('success-state');
     const submitBtn = document.getElementById('submit-btn');
 
+    const capturedChecklistContacts = new Set();
     form.addEventListener('submit', async function(e) {
       e.preventDefault();
       const fname = document.getElementById('fname').value.trim();
       const email = document.getElementById('email').value.trim();
       if (!fname || !email) { alert('Please fill in both fields.'); return; }
-      submitBtn.textContent = 'Sending...';
+      if (submitBtn.disabled) return;
+      const idleLabel = submitBtn.textContent;
+      document.getElementById('wa-checklist-error')?.remove();
+      submitBtn.textContent = 'Sending…';
       submitBtn.disabled = true;
 
       const payload = {
@@ -171,22 +175,39 @@
         type: 'email-capture'
       };
 
+      const contact = JSON.stringify([fname, email]);
       try {
-        await fetch('https://formspree.io/f/mqeoppoo', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-      } catch(err) {}
-      try {
-        await fetch('/api/send-checklist', {
+        if (!capturedChecklistContacts.has(contact)) {
+          const captureResponse = await fetch('https://formspree.io/f/mqeoppoo', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!captureResponse.ok) throw new Error('Request was not accepted');
+          capturedChecklistContacts.add(contact);
+        }
+        const sendResponse = await fetch('/api/send-checklist', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name: fname, email, checklist: 'trustee' })
         });
-      } catch(err) {}
-      formState.style.display = 'none';
-      successState.style.display = 'block';
+        if (!sendResponse.ok) throw new Error('Checklist email was not accepted');
+        formState.style.display = 'none';
+        successState.style.display = 'block';
+      } catch (err) {
+        const error = document.createElement('p');
+        error.id = 'wa-checklist-error';
+        error.setAttribute('role', 'alert');
+        error.textContent = "We couldn't confirm your checklist email. You can retry or ";
+        const download = document.createElement('a');
+        download.href = '/trustee-checklist.pdf';
+        download.textContent = 'download the checklist now';
+        error.append(download, '.');
+        submitBtn.insertAdjacentElement('afterend', error);
+      } finally {
+        submitBtn.textContent = idleLabel;
+        submitBtn.disabled = false;
+      }
     });
   </script>
 </body>

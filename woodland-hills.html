@@ -255,7 +255,7 @@
           </div>
           <button type="submit" class="btn-submit" id="submit-btn">Connect Me With a Specialist →</button>
         </form>
-        <p class="form-privacy">🔒 Private and never shared with third parties.</p>
+        <p class="form-privacy">🔒 See our <a href="/privacy-policy">Privacy Policy</a> for how we use the information you submit.</p>
       </div>
       <div class="success-state" id="success-state">
         <div class="success-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10l4 4 8-8" stroke="#5c6b52" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -286,12 +286,26 @@
     const role = document.getElementById('role').value;
     const timeline = document.getElementById('timeline').value;
     if (!fname || !lname || !phone || !situation || !role) { alert('Please fill in all required fields.'); return; }
-    submitBtn.textContent = 'Connecting...'; submitBtn.disabled = true;
+    if (submitBtn.disabled) return;
+    const idleLabel = submitBtn.textContent;
+    document.getElementById('wa-submission-error')?.remove();
+    submitBtn.textContent = 'Connecting…';
+    submitBtn.disabled = true;
     const payload = { timestamp: new Date().toISOString(), name: fname + ' ' + lname, phone, city: 'Woodland Hills', situation, role, timeline: timeline || 'Not specified', source: 'woodland-hills-trust-probate' };
     try {
-      await fetch('https://formspree.io/f/mqeoppoo', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
+      const response = await fetch('https://formspree.io/f/mqeoppoo', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
+      if (!response.ok) throw new Error('Submission was not accepted');
       formState.style.display = 'none'; successState.style.display = 'block';
-    } catch(err) { formState.style.display = 'none'; successState.style.display = 'block'; }
+    } catch (err) {
+      const error = document.createElement('p');
+      error.id = 'wa-submission-error';
+      error.setAttribute('role', 'alert');
+      error.textContent = "We couldn't confirm your request. Your answers are still here. Please try again.";
+      submitBtn.insertAdjacentElement('afterend', error);
+    } finally {
+      submitBtn.textContent = idleLabel;
+      submitBtn.disabled = false;
+    }
   });
 </script>
 </body>

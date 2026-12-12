@@ -704,23 +704,54 @@
   document.querySelectorAll('.faq-q').forEach(q => { q.addEventListener('click', () => q.parentElement.classList.toggle('open')); });
   window.addEventListener('scroll', () => { document.querySelector('nav').style.boxShadow = window.scrollY > 50 ? '0 2px 20px rgba(26,26,24,0.08)' : 'none'; });
 
+  const capturedChecklistContacts = new Set();
   async function captureEmail() {
     const name = document.getElementById('ec-name').value.trim();
     const email = document.getElementById('ec-email').value.trim();
     if (!name || !email) { alert('Please enter your name and email.'); return; }
     const btn = document.querySelector('.email-btn');
-    if (btn) { btn.textContent = 'Sending...'; btn.disabled = true; }
+    if (!btn) return;
+    if (btn.disabled) return;
+    const idleLabel = btn.textContent;
+    document.getElementById('wa-checklist-error')?.remove();
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
     const payload = { timestamp: new Date().toISOString(), name, email, source: 'california-trustee-guide-sidebar', type: 'email-capture' };
+    const contact = JSON.stringify([name, email]);
     try {
-      await fetch('https://formspree.io/f/mqeoppoo', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
-    } catch(e) {}
-    try {
-      await fetch('/api/send-checklist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, email, checklist: 'trustee' }) });
-    } catch(e) {}
-    document.getElementById('ec-success').style.display = 'block';
-    document.getElementById('ec-name').style.display = 'none';
-    document.getElementById('ec-email').style.display = 'none';
-    if (btn) btn.style.display = 'none';
+      if (!capturedChecklistContacts.has(contact)) {
+        const captureResponse = await fetch('https://formspree.io/f/mqeoppoo', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!captureResponse.ok) throw new Error('Request was not accepted');
+        capturedChecklistContacts.add(contact);
+      }
+      const sendResponse = await fetch('/api/send-checklist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, checklist: 'trustee' })
+      });
+      if (!sendResponse.ok) throw new Error('Checklist email was not accepted');
+      document.getElementById('ec-success').style.display = 'block';
+      document.getElementById('ec-name').style.display = 'none';
+      document.getElementById('ec-email').style.display = 'none';
+      btn.style.display = 'none';
+    } catch (err) {
+      const error = document.createElement('p');
+      error.id = 'wa-checklist-error';
+      error.setAttribute('role', 'alert');
+      error.textContent = "We couldn't confirm your checklist email. You can retry or ";
+      const download = document.createElement('a');
+      download.href = '/trustee-checklist.pdf';
+      download.textContent = 'download the checklist now';
+      error.append(download, '.');
+      btn.insertAdjacentElement('afterend', error);
+    } finally {
+      btn.textContent = idleLabel;
+      btn.disabled = false;
+    }
   }
 </script>
 </body>

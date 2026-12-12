@@ -873,7 +873,7 @@
       <span class="nav-tagline">Estate &amp; Trust Property Specialists</span>
     </a>
     <div class="nav-links"><a href="/prop-19-calculator" class="nav-link">Prop 19 Calculator</a><a href="/california-trustee-guide" class="nav-link">Trustee Guide</a><a href="/california-executor-guide" class="nav-link">Executor Guide</a><a href="/faq" class="nav-link">FAQ</a></div>
-    <a href="#intake" class="nav-cta">Get Connected</a>
+    <a href="/property-transition-assessment?src=wolfallies-home-nav&amp;intent=agent" class="nav-cta">Request an Agent Introduction</a>
   </nav>
 
   <!-- HERO -->
@@ -882,16 +882,17 @@
       <h1 class="hero-headline">
         Inherited a property?<br>
         Managing a trust sale?<br>
-        <em>We know who to call.</em>
+        <em>Find an agent with relevant experience.</em>
       </h1>
       <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:1.5rem;opacity:0;animation:fadeUp 0.8s 0.35s forwards;">
         <div style="width:1px;height:1.25rem;background:var(--sage);opacity:0.5;flex-shrink:0;"></div>
         <span style="font-family:var(--sans);font-size:0.72rem;font-weight:400;letter-spacing:0.1em;color:var(--stone);text-transform:uppercase;">William B. Plevy &nbsp;·&nbsp; California Real Estate Broker &nbsp;·&nbsp; DRE #01956776</span>
       </div>
       <p class="hero-sub">
-        Most real estate agents are generalists. Ours are specialists in trust, probate, and estate property sales.<br><span style="color:var(--sage);font-style:italic;">We connect you with the right specialist for your city. At no cost.</span>
+        If you’re considering selling California real estate held in a trust, estate, or inheritance, tell us the property city, your role and your timing. We can look for an agent with relevant local experience.
       </p>
 
+      <a href="/property-transition-assessment?src=wolfallies-home-hero&amp;intent=agent" class="nav-cta" style="display:inline-flex;margin:0 0 1.25rem;">Request an Agent Introduction</a>
       <div class="reasons">
         <div class="reason">
           <div class="reason-check">
@@ -903,7 +904,7 @@
           <div class="reason-check">
             <svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 2.5" stroke="#5c6b52" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
-          <span><strong>A specialist typically calls you within hours.</strong> Experienced, ready to guide you through the entire process.</span>
+          <span><strong>William reviews your request first.</strong> If there’s a suitable agent for the property and situation, Wolf Allies can make an introduction.</span>
         </div>
         <div class="reason">
           <div class="reason-check">
@@ -935,7 +936,7 @@
           <!-- STEP 1 -->
           <div id="step-1">
             <h2 class="form-title">Find your<br>specialist</h2>
-            <p class="form-subtitle">A few quick questions. A specialist typically calls you within hours.</p>
+            <p class="form-subtitle">Get general next steps or request an agent introduction. Your contact details are not sent just by continuing to the next screen.</p>
             <div class="form-row">
               <div class="form-group">
                 <label for="fname">First Name</label>
@@ -1180,11 +1181,11 @@
         </div>
         <div class="trust-pillar">
           <div class="pillar-dot"></div>
-          <p class="pillar-text"><strong>A specialist typically calls you within hours.</strong> Once you submit, the right agent for your city and situation is notified immediately. They'll reach out by phone, and with deep experience in estate and trust transactions, they'll guide you through the process effectively from the very first call.</p>
+          <p class="pillar-text"><strong>Start with a personal review.</strong> William reviews the property city, situation and timing to see whether a local agent with the right experience is available.</p>
         </div>
         <div class="trust-pillar">
           <div class="pillar-dot"></div>
-          <p class="pillar-text"><strong>Completely free to you.</strong> Wolf Allies does not charge you a separate referral fee. If a transaction closes, Wolf Allies may receive a referral fee from the participating broker under a broker-to-broker referral agreement. Real estate commissions remain negotiable between you and your agent.</p>
+          <p class="pillar-text"><strong>No separate Wolf Allies referral fee.</strong> Wolf Allies does not charge you a separate referral fee. If a transaction closes, Wolf Allies may receive a referral fee from the participating broker under a broker-to-broker referral agreement. Real estate commissions remain negotiable between you and your agent.</p>
         </div>
         <div class="trust-pillar">
           <div class="pillar-dot"></div>
@@ -1377,13 +1378,6 @@
       progressDots.forEach(d => d.style.background = parseInt(d.dataset.step, 10) <= n ? 'var(--sage)' : 'var(--border)');
     }
 
-    function sendSilent(payload) {
-      // Fire-and-forget partial capture, so a name/phone isn't lost if the visitor abandons later steps.
-      try {
-        fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) }).catch(() => {});
-      } catch (e) { /* best-effort only */ }
-    }
-
     // Situations that get the full decision-engine question set. Divorce and
     // other/not-sure skip straight to a generic recommendation, since the
     // trust/probate/AB2016 logic below doesn't apply to them.
@@ -1394,11 +1388,6 @@
       const lname = document.getElementById('lname').value.trim();
       const phone = document.getElementById('phone').value.trim();
       if (!fname || !lname || !phone) { alert('Please fill in your name and phone number.'); return; }
-      sendSilent({
-        timestamp: new Date().toISOString(), status: 'partial_step1',
-        name: fname + ' ' + lname, phone,
-        source: new URLSearchParams(window.location.search).get('src') || 'direct'
-      });
       step1.style.display = 'none';
       step2.style.display = 'block';
       setProgress(2);
@@ -1459,13 +1448,6 @@
       const timeline = document.getElementById('timeline').value;
       const rec = buildRecommendation({ trustStatus, primaryResidence, propertyValue, heirAgreement, timeline });
       renderRecommendation(rec);
-      sendSilent(Object.assign(
-        { timestamp: new Date().toISOString(), status: 'partial_recommendation_viewed' },
-        getStep2Basics(),
-        { trust_status: trustStatus, primary_residence: primaryResidence, property_value: propertyValue, heir_agreement: heirAgreement,
-          recommendation_key: rec.key, recommendation_text: rec.text,
-          source: new URLSearchParams(window.location.search).get('src') || 'direct' }
-      ));
       step3.style.display = 'none';
       step4.style.display = 'block';
       setProgress(4);

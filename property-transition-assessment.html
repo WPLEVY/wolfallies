@@ -464,13 +464,6 @@
   }
   const FAIL_MSG = "Something went wrong and your request may not have been received. Please try again, or email william@wolfallies.com.";
 
-  function sendSilent(payload) {
-    // Fire-and-forget partial capture. Never blocks the UI, never shown to the visitor.
-    try {
-      fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) }).catch(() => {});
-    } catch (e) { /* fail silently, this is best-effort only */ }
-  }
-
   function basePayload() {
     return {
       timestamp: new Date().toISOString(),
@@ -494,7 +487,6 @@
       setProgress(2);
     } else {
       renderRecommendation(buildGenericRecommendation(situation));
-      sendSilent(Object.assign({ status: 'partial_recommendation_viewed' }, basePayload(), { recommendation_key: step3.dataset.recommendationKey, recommendation_text: step3.dataset.recommendationText }));
       step3.style.display = 'block';
       setProgress(3);
     }
@@ -535,10 +527,6 @@
     const timeline = document.getElementById('timeline').value;
     const rec = buildRecommendation({ situation, trustStatus, primaryResidence, propertyValue, heirAgreement, timeline });
     renderRecommendation(rec);
-    sendSilent(Object.assign({ status: 'partial_recommendation_viewed' }, basePayload(), {
-      trust_status: trustStatus, primary_residence: primaryResidence, property_value: propertyValue, heir_agreement: heirAgreement,
-      recommendation_key: rec.key, recommendation_text: rec.text
-    }));
     hideAllSteps();
     step3.style.display = 'block';
     setProgress(3);

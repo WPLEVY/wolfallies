@@ -239,12 +239,6 @@
     <a href="/property-transition-assessment?src=trustee-timeline-generator-california-nav" class="cta-btn">Get Connected With an Agent &rarr;</a>
   </div>
 
-  <div class="cta-secondary" id="attorney-cta" style="display:none;">
-    <div class="cta-secondary-label">Legal Guidance</div>
-    <div class="cta-secondary-title">Confirm your specific situation with an attorney</div>
-    <div class="cta-secondary-text">This timeline is a general framework. Trust and probate administration has legal requirements specific to your situation. Wolf Allies can introduce you to an experienced California estate or probate attorney at CunninghamLegal.</div>
-    <a href="/attorney-referral?source=trustee-timeline" class="cta-secondary-btn">Get Connected With an Estate Attorney &rarr;</a>
-  </div>
 
   <h2>About This <em>Timeline</em></h2>
 
@@ -418,7 +412,6 @@ function generateTimeline() {
   document.getElementById('timeline-output').innerHTML = html;
   document.getElementById('timeline-output').style.display = 'block';
   document.getElementById('agent-cta').style.display = 'block';
-  document.getElementById('attorney-cta').style.display = 'block';
 
   document.getElementById('timeline-output').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }

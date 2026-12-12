@@ -101,11 +101,79 @@
 </nav>
 
 <div class="page-wrap">
-  <div class="page-eyebrow">Free · Takes About 2 Minutes</div>
-  <h1>Get your personalized <em>next step</em></h1>
-  <p class="page-sub">Answer a few questions about your situation and get a personalized recommendation right away.</p>
+  <div class="page-eyebrow" id="assessment-eyebrow">Property Assessment</div>
+  <h1 id="assessment-heading">Get your personalized <em>next step</em></h1>
+  <p class="page-sub" id="assessment-description">Get general guidance about your next step, or request an agent introduction.</p>
 
-  <div class="card">
+  <div class="card" id="short-referral-card" hidden>
+    <form id="short-referral-form" method="post">
+      <h2 class="form-title">Tell us about the property</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="intro-city">Property city in California</label>
+          <input id="intro-city" name="city" maxlength="100" required />
+        </div>
+        <div class="form-group">
+          <label for="intro-timeline">When are you looking to sell?</label>
+          <select id="intro-timeline" name="timeline" required>
+            <option value="" disabled selected>Select timing</option>
+            <option value="asap">As soon as possible</option>
+            <option value="90days">Within 90 days</option>
+            <option value="6months">Within 6 months</option>
+            <option value="figuring">Still figuring it out</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="intro-situation">Situation</label>
+          <select id="intro-situation" name="situation" required>
+            <option value="" disabled selected>Select situation</option>
+            <option value="inherited">Inherited property, trust, or probate</option>
+            <option value="divorce">Divorce or separation</option>
+            <option value="other">Something else or not sure</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="intro-role">Your role</label>
+          <select id="intro-role" name="role" required>
+            <option value="" disabled selected>Select your role</option>
+            <option value="trustee">Trustee or successor trustee</option>
+            <option value="executor">Executor or administrator</option>
+            <option value="heir">Heir or beneficiary</option>
+            <option value="poa">Acting under power of attorney</option>
+            <option value="behalf">Acting on someone’s behalf</option>
+            <option value="other">Other or not sure</option>
+          </select>
+        </div>
+      </div>
+      <h2 class="form-title">Where can we reach you?</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="intro-fname">First name</label>
+          <input id="intro-fname" name="first_name" autocomplete="given-name" maxlength="100" required />
+        </div>
+        <div class="form-group">
+          <label for="intro-lname">Last name</label>
+          <input id="intro-lname" name="last_name" autocomplete="family-name" maxlength="100" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="intro-phone">Phone number</label>
+        <input id="intro-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" required />
+      </div>
+      <p class="disclaimer">By submitting, you’re asking Wolf Allies to follow up about an agent introduction. If we arrange an introduction, your details may be shared with that agent. This is not a legal consultation. See the <a href="/privacy-policy">Privacy Policy</a>.</p>
+      <button id="short-referral-submit" type="submit" class="btn-submit">Request an agent introduction</button>
+      <p class="disclaimer" id="short-referral-error" role="alert" hidden></p>
+      <a class="btn-link" id="assessment-alternative" href="/property-transition-assessment">Just looking for guidance? Try the assessment.</a>
+    </form>
+    <div class="success-state" id="short-referral-success" role="status" tabindex="-1">
+      <h2 class="success-title">Request received.</h2>
+      <p class="success-text">We received your request for an agent introduction. An introduction depends on availability for your property’s location and situation.</p>
+    </div>
+  </div>
+
+  <div class="card" id="assessment-card">
     <div class="progress" id="progress-bar">
       <div class="progress-dot active" data-step="1"></div>
       <div class="progress-dot" data-step="2"></div>
@@ -308,6 +376,61 @@
   const FORM_ENDPOINT = 'https://formspree.io/f/mqeoppoo';
 
   const DECISION_ENGINE_SITUATIONS = ['inherited'];
+
+  const intakeQuery = new URLSearchParams(window.location.search);
+  if (intakeQuery.get('intent') === 'agent') {
+    document.getElementById('assessment-card').hidden = true;
+    document.getElementById('short-referral-card').hidden = false;
+    document.getElementById('assessment-eyebrow').textContent = 'California Real Estate';
+    document.getElementById('assessment-heading').textContent = 'Request an agent introduction';
+    document.getElementById('assessment-description').textContent = 'Tell us about the property and we’ll look for an agent with relevant local experience. No separate Wolf Allies referral fee. Any brokerage fees are negotiable with your agent.';
+    const source = intakeQuery.get('src') || 'direct';
+    if (intakeQuery.has('src')) {
+      document.getElementById('assessment-alternative').href = '/property-transition-assessment?src=' + encodeURIComponent(source);
+    }
+    const form = document.getElementById('short-referral-form');
+    const button = document.getElementById('short-referral-submit');
+    const error = document.getElementById('short-referral-error');
+    const success = document.getElementById('short-referral-success');
+    let pending = false;
+    form.addEventListener('submit', async function(event) {
+      event.preventDefault();
+      if (pending) return;
+      const value = id => document.getElementById('intro-' + id).value.trim();
+      const city = value('city'), timeline = value('timeline');
+      const situation = value('situation'), role = value('role');
+      const fname = value('fname'), lname = value('lname'), phone = value('phone');
+      error.hidden = true;
+      if (!city || !timeline || !situation || !role || !fname || !lname || !validPhone(phone) || phone.replace(/\D/g, '').length > 15) {
+        error.textContent = 'Fill in the property and contact details, including a phone number with area code.';
+        error.hidden = false;
+        return;
+      }
+      pending = true;
+      button.disabled = true;
+      const label = button.textContent;
+      button.textContent = 'Sending…';
+      try {
+        const ok = await postLead({
+          status: 'complete', path: 'quick_referral', name: fname + ' ' + lname,
+          phone, self_reported_source: 'not_specified', timestamp: new Date().toISOString(),
+          city, situation, role, timeline, source, entry_page: window.location.pathname
+        });
+        if (!ok) {
+          error.textContent = FAIL_MSG;
+          error.hidden = false;
+          return;
+        }
+        form.hidden = true;
+        success.style.display = 'block';
+        success.focus();
+      } finally {
+        pending = false;
+        button.disabled = false;
+        button.textContent = label;
+      }
+    });
+  }
 
   function setProgress(n) {
     progressDots.forEach(d => d.classList.toggle('active', parseInt(d.dataset.step, 10) <= n));

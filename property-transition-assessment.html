@@ -374,6 +374,7 @@
   const successState = document.getElementById('success-state');
   const progressDots = document.querySelectorAll('.progress-dot');
   const FORM_ENDPOINT = 'https://formspree.io/f/mqeoppoo';
+  const SELLER_ENDPOINT = 'https://formspree.io/f/maejerwa';
 
   const DECISION_ENGINE_SITUATIONS = ['inherited'];
 
@@ -456,7 +457,8 @@
   function validEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
   async function postLead(payload) {
     try {
-      const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
+      const deliveryEndpoint = (payload.path === 'quick_referral' || payload.path === 'connect_specialist') ? SELLER_ENDPOINT : FORM_ENDPOINT;
+      const res = await fetch(deliveryEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
       return res.ok;
     } catch (err) { return false; }
   }

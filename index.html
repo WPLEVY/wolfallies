@@ -1371,6 +1371,7 @@
     const successState = document.getElementById('success-state');
     const progressDots = document.querySelectorAll('#progress-bar .progress-dot');
     const FORM_ENDPOINT = 'https://formspree.io/f/mqeoppoo';
+  const SELLER_ENDPOINT = 'https://formspree.io/f/maejerwa';
 
     function setProgress(n) {
       progressDots.forEach(d => d.style.background = parseInt(d.dataset.step, 10) <= n ? 'var(--sage)' : 'var(--border)');
@@ -1589,7 +1590,8 @@
       button.textContent = pendingLabel;
       controls.forEach(control => { control.disabled = true; });
       try {
-        const response = await fetch(FORM_ENDPOINT, {
+        const deliveryEndpoint = (extra.path === 'quick_referral' || extra.path === 'connect_specialist') ? SELLER_ENDPOINT : FORM_ENDPOINT;
+        const response = await fetch(deliveryEndpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify(payload)

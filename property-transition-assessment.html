@@ -111,7 +111,8 @@
       <div class="form-row">
         <div class="form-group">
           <label for="intro-city">Property city in California</label>
-          <input id="intro-city" name="city" maxlength="100" required />
+          <input id="intro-city" name="city" maxlength="100" required aria-describedby="intro-city-hint" />
+          <p id="intro-city-hint" class="disclaimer">Enter the city where the property is located. For example, enter Los Angeles for its Brentwood neighborhood.</p>
         </div>
         <div class="form-group">
           <label for="intro-timeline">When are you looking to sell?</label>
@@ -121,6 +122,7 @@
             <option value="90days">Within 90 days</option>
             <option value="6months">Within 6 months</option>
             <option value="figuring">Still figuring it out</option>
+            <option value="not_specified">Prefer not to say</option>
           </select>
         </div>
       </div>
@@ -129,7 +131,10 @@
           <label for="intro-situation">Situation</label>
           <select id="intro-situation" name="situation" required>
             <option value="" disabled selected>Select situation</option>
-            <option value="inherited">Inherited property, trust, or probate</option>
+            <option value="inherited">Inherited property</option>
+            <option value="trust">Trust administration</option>
+            <option value="probate">Probate</option>
+            <option value="estate">Other estate sale</option>
             <option value="divorce">Divorce or separation</option>
             <option value="other">Something else or not sure</option>
           </select>

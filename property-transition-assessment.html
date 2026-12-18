@@ -281,11 +281,8 @@
       <div class="recommendation-box" id="recommendation-box"></div>
       <p class="disclaimer">This is general information, not legal advice for your specific situation.</p>
 
-      <div class="form-group">
-        <label for="rec-email">Email (to send you this recommendation)</label>
-        <input type="email" id="rec-email" placeholder="jane@example.com" />
-      </div>
-      <button type="button" id="email-rec-btn" class="btn-secondary">Email Me This Recommendation →</button>
+      <button type="button" id="copy-rec-btn" class="btn-secondary" aria-describedby="copy-rec-status">Copy this guidance</button>
+      <p class="success-text" id="copy-rec-status" role="status" aria-live="polite" aria-atomic="true"></p>
 
       <div class="divider">or</div>
 
@@ -378,7 +375,6 @@
   const stepQuick = document.getElementById('step-quick');
   const successState = document.getElementById('success-state');
   const progressDots = document.querySelectorAll('.progress-dot');
-  const FORM_ENDPOINT = 'https://formspree.io/f/mqeoppoo';
   const SELLER_ENDPOINT = 'https://formspree.io/f/maejerwa';
 
   const DECISION_ENGINE_SITUATIONS = ['inherited'];
@@ -459,11 +455,10 @@
   }
   function clearError() { const el = document.getElementById('form-error'); if (el) el.remove(); }
   function validPhone(p) { return p.replace(/\D/g, '').length >= 10; }
-  function validEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
   async function postLead(payload) {
     try {
-      const deliveryEndpoint = (payload.path === 'quick_referral' || payload.path === 'connect_specialist') ? SELLER_ENDPOINT : FORM_ENDPOINT;
-      const res = await fetch(deliveryEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
+      if (payload.path !== 'quick_referral' && payload.path !== 'connect_specialist') return false;
+      const res = await fetch(SELLER_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
       return res.ok;
     } catch (err) { return false; }
   }
@@ -598,33 +593,42 @@
     };
   }
 
+  let guidanceVersion = 0;
+
   function renderRecommendation(rec) {
+    guidanceVersion += 1;
+    document.getElementById('copy-rec-status').textContent = '';
     document.getElementById('recommendation-box').textContent = rec.text;
     step3.dataset.recommendationKey = rec.key;
     step3.dataset.recommendationText = rec.text;
   }
 
-  document.getElementById('email-rec-btn').addEventListener('click', async function() {
-    const email = document.getElementById('rec-email').value.trim();
-    clearError(); if (!validEmail(email)) { showError('Please enter a valid email address.', this); return; }
-    const btn = this;
-    btn.dataset.label = btn.textContent;
-    btn.textContent = 'Sending...';
-    btn.disabled = true;
-    const payload = Object.assign({ status: 'complete', path: 'email_recommendation', email }, basePayload(), {
-      trust_status: document.getElementById('trust-status') ? document.getElementById('trust-status').value : '',
-      primary_residence: document.getElementById('primary-residence') ? document.getElementById('primary-residence').value : '',
-      property_value: document.getElementById('property-value') ? document.getElementById('property-value').value : '',
-      heir_agreement: document.getElementById('heir-agreement') ? document.getElementById('heir-agreement').value : '',
-      recommendation_key: step3.dataset.recommendationKey || '',
-      recommendation_text: step3.dataset.recommendationText || ''
-    });
-    const ok = await postLead(payload);
-    if (!ok) { btn.textContent = btn.dataset.label; btn.disabled = false; showError(FAIL_MSG, btn); return; }
-    document.getElementById('success-title').textContent = 'Request received.';
-    document.getElementById('success-text').textContent = "We have your request and will email your recommendation to " + email + ". If you do not see it within a day, check your spam folder or write to william@wolfallies.com. You can also copy it from the previous screen.";
-    hideAllSteps();
-    successState.style.display = 'block';
+  document.getElementById('copy-rec-btn').addEventListener('click', async function() {
+    const box = document.getElementById('recommendation-box');
+    const status = document.getElementById('copy-rec-status');
+    const shownVersion = guidanceVersion;
+    const guidance = box.textContent.trim();
+    if (!guidance || this.disabled) return;
+    status.textContent = '';
+    this.disabled = true;
+    try {
+      await navigator.clipboard.writeText(guidance);
+      if (shownVersion === guidanceVersion && step3.style.display !== 'none') {
+        status.textContent = 'Guidance copied.';
+      }
+    } catch {
+      if (shownVersion !== guidanceVersion || step3.style.display === 'none') return;
+      status.textContent = 'Automatic copying is unavailable. Select and copy the guidance above.';
+      const selection = window.getSelection();
+      if (selection) {
+        const range = document.createRange();
+        range.selectNodeContents(box);
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+    } finally {
+      this.disabled = false;
+    }
   });
 
   document.getElementById('submit-btn').addEventListener('click', async function() {

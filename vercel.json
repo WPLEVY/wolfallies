@@ -5,6 +5,11 @@
       "source": "/sibling-wont-sell-inherited-house-california",
       "destination": "/sibling-disputes-inherited-property-california",
       "permanent": true
+    },
+    {
+      "source": "/one-heir-wont-sell-california-inherited-house",
+      "destination": "/sibling-disputes-inherited-property-california",
+      "permanent": true
     }
   ]
 }

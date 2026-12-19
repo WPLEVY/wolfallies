@@ -279,14 +279,14 @@
       <h2 class="form-title">Your <em>recommendation</em></h2>
       <div class="recommendation-label">Based on what you've shared</div>
       <div class="recommendation-box" id="recommendation-box"></div>
-      <p class="disclaimer">This is general information, not legal advice for your specific situation.</p>
+      <p class="disclaimer">This is general information, not legal advice. See <a href="https://selfhelp.courts.ca.gov/probate/simple-transfer">California Courts transfer guidance</a> and <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=18100.5.">California’s certification of trust rules</a>.</p>
 
       <button type="button" id="copy-rec-btn" class="btn-secondary" aria-describedby="copy-rec-status">Copy this guidance</button>
       <p class="success-text" id="copy-rec-status" role="status" aria-live="polite" aria-atomic="true"></p>
 
       <div class="divider">or</div>
 
-      <p class="form-subtitle" style="margin-bottom:1rem;">Want to be matched with a vetted specialist for your city, at no cost?</p>
+      <p class="form-subtitle" style="margin-bottom:1rem;">Want an introduction to a local real estate agent? There is no separate Wolf Allies referral fee. Any brokerage fees are negotiable with your agent.</p>
       <div class="form-row">
         <div class="form-group">
           <label for="fname">First Name</label>
@@ -314,7 +314,7 @@
           <option value="other">Other</option>
         </select>
       </div>
-      <button type="button" id="submit-btn" class="btn-submit">Connect Me With a Specialist →</button>
+      <button type="button" id="submit-btn" class="btn-submit">Request an Agent Introduction →</button>
       <button type="button" id="back-btn-3" class="btn-back">← Back</button>
     </div>
 
@@ -549,10 +549,10 @@
     let legalKey, legalText;
     if (trustStatus === 'yes') {
       legalKey = 'trust_admin';
-      legalText = "Based on what you've shared, this sounds like Trust Administration rather than probate. As successor trustee, you can typically move forward with selling once you have your Certification of Trust, without needing probate court involvement.";
+      legalText = "If title is held in the trust and the acting trustee has authority to sell, a sale may proceed through trust administration rather than probate. Before listing, confirm title, who is authorized to sign, and whether the trust requires anyone else to act. A certification of trust can document authority but does not create it.";
     } else if (primaryResidence === 'yes' && propertyValue === 'under750') {
       legalKey = 'uncertain';
-      legalText = "A simplified California court petition may be available for a qualifying California primary residence if the owner died on or after April 1, 2025 and the appraised value is $750,000 or less. Your answers don't establish eligibility. Ask a probate attorney to confirm whether this or another transfer procedure applies.";
+      legalText = "A simplified California court petition may be available for a qualifying California primary residence. For deaths from April 1, 2025 through March 31, 2028, the limit is $750,000 in gross appraised value. The date of death and other requirements matter, so this tool cannot determine whether you qualify.";
     } else if (primaryResidence === 'yes' && (propertyValue === '750to1.5m' || propertyValue === 'over1.5m')) {
       legalKey = 'uncertain';
       legalText = "If the appraised value exceeds the applicable limit, California's simplified primary-residence petition is not available. Your estimate alone doesn't establish whether formal probate is required. A probate attorney can check the applicable limit and other transfer options.";
@@ -568,7 +568,7 @@
     if (timeline === 'asap') {
       dispositionText = "Given your timeline, it's worth comparing a traditional listing against an as-is or cash sale side by side, since speed and maximum price often involve different tradeoffs.";
     } else {
-      dispositionText = "Since there's no urgent deadline, listing with an agent experienced in trust and probate sales typically nets the highest price.";
+      dispositionText = "If timing is flexible, compare an open-market listing with an as-is offer. Look at what you would keep after repairs, holding costs, and selling expenses, not just the offer price.";
     }
 
     let key = legalKey;
@@ -584,12 +584,12 @@
     if (situation === 'divorce') {
       return {
         key: 'divorce_generic',
-        text: "Divorce-related property sales have their own timing and disclosure considerations separate from trust or probate rules. We'll match you with a specialist experienced in divorce-related real estate for your situation."
+        text: "Before making plans to list, confirm who can make decisions about the sale. If you want a real estate agent introduction, you can request one below. Availability depends on the property location and situation."
       };
     }
     return {
       key: 'general_generic',
-      text: "We'll match you with a specialist who can help clarify the right next step for your specific situation."
+      text: "If you are considering selling, a local real estate agent can explain your listing options. You can request an introduction below. Availability depends on the property location and situation."
     };
   }
 

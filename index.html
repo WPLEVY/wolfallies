@@ -910,166 +910,19 @@
       
     </div>
 
-    <!-- FORM -->
+    <!-- SELLER INTRODUCTION -->
     <div class="hero-right" id="intake">
       <div class="form-card">
-        <div id="form-state">
-          <div class="progress" id="progress-bar" style="display:flex;gap:0.4rem;margin-bottom:1.5rem;">
-            <div class="progress-dot active" data-step="1" style="height:3px;flex:1;background:var(--sage);border-radius:2px;"></div>
-            <div class="progress-dot" data-step="2" style="height:3px;flex:1;background:var(--border);border-radius:2px;"></div>
-            <div class="progress-dot" data-step="3" style="height:3px;flex:1;background:var(--border);border-radius:2px;"></div>
-            <div class="progress-dot" data-step="4" style="height:3px;flex:1;background:var(--border);border-radius:2px;"></div>
-          </div>
-          <!-- STEP 1 -->
-          <div id="step-1">
-            <h2 class="form-title">Find your<br>specialist</h2>
-            <p class="form-subtitle">Get general next steps or request an agent introduction. Your contact details are not sent just by continuing to the next screen.</p>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="fname">First Name</label>
-                <input type="text" id="fname" placeholder="Jane" required />
-              </div>
-              <div class="form-group">
-                <label for="lname">Last Name</label>
-                <input type="text" id="lname" placeholder="Smith" required />
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="phone">Best Phone Number</label>
-              <input type="tel" id="phone" placeholder="(555) 000-0000" required />
-            </div>
-            <button type="button" id="next-btn" class="btn-submit">Continue →</button>
-            <p class="form-privacy">🔒 See our <a href="/privacy-policy">Privacy Policy</a> for how we use the information you submit. Wolf Allies is a real estate referral platform. Submitting this form does not create an attorney-client relationship.</p>
-          </div>
-          <!-- STEP 2 -->
-          <div id="step-2" style="display:none;">
-            <h2 class="form-title">Tell us <em>what's going on</em></h2>
-            <p class="form-subtitle">This helps us ask the right follow-up questions and match you with the right specialist.</p>
-            <div class="form-group">
-              <label for="city">Property City</label>
-              <input type="text" id="city" placeholder="Enter city" required />
-            </div>
-            <div class="form-group">
-              <label for="situation">What's Going On</label>
-              <select id="situation" required>
-                <option value="" disabled selected>Select</option>
-                <option value="inherited">Someone passed away and left real estate</option>
-                <option value="divorce">Divorce or separation</option>
-                <option value="other">Something else / not sure yet</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="role">Your Role</label>
-              <select id="role" required>
-                <option value="" disabled selected>Select your role</option>
-                <option value="trustee">Trustee or Successor Trustee</option>
-                <option value="executor">Executor or Administrator</option>
-                <option value="heir">Heir or Beneficiary</option>
-                <option value="poa">Acting Under Power of Attorney</option>
-                <option value="behalf">Acting on Someone's Behalf</option>
-                <option value="other">Other</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="timeline">Your Timeline</label>
-              <select id="timeline">
-                <option value="" disabled selected>When are you looking to sell?</option>
-                <option value="asap">As soon as possible</option>
-                <option value="90days">Within 90 days</option>
-                <option value="6months">Within 6 months</option>
-                <option value="figuring">Still figuring it out</option>
-              </select>
-            </div>
-            <button type="button" id="step2-next-btn" class="btn-submit">See My Recommendation First →</button>
-            <button type="button" id="step2-skip-btn" style="background:none;border:none;font-size:0.78rem;color:var(--sage);text-decoration:underline;cursor:pointer;display:block;text-align:center;width:100%;margin-top:0.75rem;">Skip ahead — just connect me with a specialist</button>
-            <button type="button" id="back-btn" style="background:none;border:none;font-size:0.78rem;color:var(--stone);cursor:pointer;margin-top:0.5rem;display:block;text-align:center;width:100%;padding:0.4rem;">← Back</button>
-          </div>
-
-          <!-- STEP 3: Decision Engine questions (inherited/death-related property only) -->
-          <div id="step-3" style="display:none;">
-            <h2 class="form-title">A few more details<br>for your <em>recommendation</em></h2>
-            <p class="form-subtitle">This determines your likely legal path, not just who to call.</p>
-            <div class="form-group">
-              <label for="trust-status">Is the property held in a trust?</label>
-              <select id="trust-status" required>
-                <option value="" disabled selected>Select</option>
-                <option value="yes">Yes</option>
-                <option value="no">No</option>
-                <option value="not-sure">Not sure</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="primary-residence">Was this the deceased's primary residence?</label>
-              <select id="primary-residence" required>
-                <option value="" disabled selected>Select</option>
-                <option value="yes">Yes</option>
-                <option value="no">No</option>
-                <option value="not-sure">Not sure</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="property-value">Roughly what is the property worth?</label>
-              <select id="property-value" required>
-                <option value="" disabled selected>Select</option>
-                <option value="under750">Under $750,000</option>
-                <option value="750to1.5m">$750,000 – $1.5M</option>
-                <option value="over1.5m">Over $1.5M</option>
-                <option value="not-sure">Not sure</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="heir-agreement">Is anyone else involved in this decision?</label>
-              <select id="heir-agreement" required>
-                <option value="" disabled selected>Select</option>
-                <option value="just-me">No, it's just me</option>
-                <option value="agree">Yes, and we're aligned</option>
-                <option value="disagree">Yes, and we disagree</option>
-                <option value="not-sure">Yes, but we haven't discussed it yet</option>
-              </select>
-            </div>
-            <button type="button" id="step3-next-btn" class="btn-submit">See My Recommendation →</button>
-            <button type="button" id="back-btn-3" style="background:none;border:none;font-size:0.78rem;color:var(--stone);cursor:pointer;margin-top:0.5rem;display:block;text-align:center;width:100%;padding:0.4rem;">← Back</button>
-          </div>
-
-          <!-- STEP 4: Recommendation results + email option + specialist connect -->
-          <div id="step-4" style="display:none;">
-            <h2 class="form-title">Your <em>recommendation</em></h2>
-            <div id="recommendation-box" style="background:var(--warm-white);border:1px solid var(--border);border-radius:4px;padding:1.1rem 1.25rem;margin-bottom:1.25rem;font-size:0.85rem;line-height:1.7;color:var(--stone);"></div>
-            <p class="form-privacy" style="margin-bottom:1.25rem;">This is general information based on what you've shared, not legal advice for your specific situation.</p>
-            <div class="form-group">
-              <label for="rec-email">Email (to send you this recommendation)</label>
-              <input type="email" id="rec-email" placeholder="jane@example.com" />
-            </div>
-            <button type="button" id="email-rec-btn" style="width:100%;padding:0.9rem;background:none;border:1px solid var(--border);color:var(--stone);border-radius:2px;font-family:var(--sans);font-size:0.78rem;font-weight:500;letter-spacing:0.08em;cursor:pointer;margin-top:0.25rem;">Email Me This Recommendation →</button>
-            <div style="text-align:center;font-size:0.7rem;color:var(--stone);opacity:0.6;margin:1.25rem 0;text-transform:uppercase;letter-spacing:0.1em;">or</div>
-            <div class="form-group">
-              <label for="heard-about">How did you hear about us?</label>
-              <select id="heard-about">
-                <option value="" disabled selected>Select (optional)</option>
-                <option value="google_search">Google Search</option>
-                <option value="chatgpt">ChatGPT</option>
-                <option value="claude">Claude</option>
-                <option value="perplexity">Perplexity</option>
-                <option value="gemini">Gemini</option>
-                <option value="friend_or_attorney">Friend or Attorney</option>
-                <option value="other">Other</option>
-              </select>
-            </div>
-            <button type="button" id="submit-btn" class="btn-submit">Connect Me With a Specialist →</button>
-            <button type="button" id="back-btn-4" style="background:none;border:none;font-size:0.78rem;color:var(--stone);cursor:pointer;margin-top:0.5rem;display:block;text-align:center;width:100%;padding:0.4rem;">← Back</button>
-          </div>
-          </div>
-
-          <div class="success-state" id="success-state">
-          <div class="success-icon">
-            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-              <path d="M4 11l5 5L18 5" stroke="#5c6b52" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <h3 class="success-title" id="success-title">You're all set.</h3>
-          <p class="success-text" id="success-text">We received your request for a specialist introduction.</p>
-          <button type="button" id="want-more-detail-btn" style="background:none;border:none;font-size:0.78rem;color:var(--sage);text-decoration:underline;cursor:pointer;display:block;text-align:center;width:100%;margin-top:1.25rem;">Want a more detailed recommendation too? Get one →</button>
+        <h2 class="form-title">Find your<br>specialist</h2>
+        <p class="form-subtitle">Considering selling an inherited, trust, or probate property in California?</p>
+        <p class="form-subtitle">Share your contact information, property city, role and timing in one short form. William reviews your request and looks for an agent with relevant local experience.</p>
+        <a href="/property-transition-assessment?src=wolfallies-home-card&amp;intent=agent" id="home-card-intro" class="btn-submit" style="display:block;text-align:center;text-decoration:none;">Request an Agent Introduction</a>
+        <p class="form-privacy">No separate Wolf Allies introduction fee. Agent fees are negotiable.</p>
+        <div style="border-top:1px solid var(--border);margin-top:1.5rem;padding-top:1.25rem;">
+          <p class="form-subtitle" style="margin-bottom:0.6rem;">Not ready to speak with an agent? Explore your options without entering any contact details.</p>
+          <a href="/inherited-home-guide" style="font-size:0.85rem;color:var(--sage);text-decoration:underline;font-weight:500;">Read the inherited-home guide →</a>
         </div>
+        <p class="form-privacy">Real estate referrals only, not legal consultations. See our <a href="/privacy-policy">Privacy Policy</a>.</p>
       </div>
     </div>
   </section>
@@ -1229,9 +1082,9 @@
   <!-- BOTTOM CTA -->
   <section class="bottom-cta">
     <div class="section-eyebrow">Ready When You Are</div>
-    <h2 class="section-title">A better agent.<br><em>At no extra cost.</em></h2>
-    <p class="section-lead">Let us connect you with a specialist who handles trust, probate, and estate sales every day. Takes two minutes, and costs you nothing.</p>
-    <a href="#intake" class="btn-primary">Find My Specialist</a>
+    <h2 class="section-title">The right agent.<br><em>For your situation.</em></h2>
+    <p class="section-lead">Request an introduction to an agent with relevant trust, probate, or inherited-home experience. No separate Wolf Allies referral fee; agent fees are negotiable.</p>
+    <a href="/property-transition-assessment?src=wolfallies-home-bottom&amp;intent=agent" id="home-bottom-intro" class="btn-primary">Request an Agent Introduction</a>
   </section>
 
   <!-- FOOTER -->
@@ -1259,7 +1112,9 @@
     // Smooth scroll
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function(e) {
-        const target = document.querySelector(this.getAttribute('href'));
+        const href = this.getAttribute('href');
+        if (href === '#') return;
+        const target = document.querySelector(href);
         if (target) {
           e.preventDefault();
           target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1267,294 +1122,16 @@
       });
     });
 
-    // Form submission
-  
-  function focusForm(e) {
-    const formVisible = document.getElementById('fname');
-    if (formVisible) {
-      const rect = formVisible.getBoundingClientRect();
-      if (rect.top >= 0 && rect.bottom <= window.innerHeight) {
-        e.preventDefault();
-        formVisible.focus();
-        return;
+    // Retain an existing campaign source when the landing URL supplies one.
+    const campaignSource = new URLSearchParams(window.location.search).get('src');
+    if (campaignSource && /^[a-zA-Z0-9_.-]{1,100}$/.test(campaignSource)) {
+      for (const id of ['home-card-intro', 'home-bottom-intro']) {
+        const link = document.getElementById(id);
+        const url = new URL(link.href);
+        url.searchParams.set('src', campaignSource);
+        link.href = url.href;
       }
     }
-  }
-
-  // Four-step form logic: contact -> situation basics -> decision questions -> recommendation + submit
-    const step1 = document.getElementById('step-1');
-    const step2 = document.getElementById('step-2');
-    const step3 = document.getElementById('step-3');
-    const step4 = document.getElementById('step-4');
-    const nextBtn = document.getElementById('next-btn');
-    const backBtn = document.getElementById('back-btn');
-    const step2NextBtn = document.getElementById('step2-next-btn');
-    const step2SkipBtn = document.getElementById('step2-skip-btn');
-    const backBtn3 = document.getElementById('back-btn-3');
-    const step3NextBtn = document.getElementById('step3-next-btn');
-    const backBtn4 = document.getElementById('back-btn-4');
-    const submitBtn = document.getElementById('submit-btn');
-    const emailRecBtn = document.getElementById('email-rec-btn');
-    const formState = document.getElementById('form-state');
-    const successState = document.getElementById('success-state');
-    const progressDots = document.querySelectorAll('#progress-bar .progress-dot');
-    const FORM_ENDPOINT = 'https://formspree.io/f/mqeoppoo';
-  const SELLER_ENDPOINT = 'https://formspree.io/f/maejerwa';
-
-    function setProgress(n) {
-      progressDots.forEach(d => d.style.background = parseInt(d.dataset.step, 10) <= n ? 'var(--sage)' : 'var(--border)');
-    }
-
-    // Situations that get the full decision-engine question set. Divorce and
-    // other/not-sure skip straight to a generic recommendation, since the
-    // trust/probate/AB2016 logic below doesn't apply to them.
-    const DECISION_ENGINE_SITUATIONS = ['inherited'];
-
-    nextBtn.addEventListener('click', function() {
-      const fname = document.getElementById('fname').value.trim();
-      const lname = document.getElementById('lname').value.trim();
-      const phone = document.getElementById('phone').value.trim();
-      if (!fname || !lname || !phone) { alert('Please fill in your name and phone number.'); return; }
-      step1.style.display = 'none';
-      step2.style.display = 'block';
-      setProgress(2);
-    });
-
-    backBtn.addEventListener('click', function() {
-      step2.style.display = 'none';
-      step1.style.display = 'block';
-      setProgress(1);
-    });
-
-    function getStep2Basics() {
-      return {
-        city: document.getElementById('city').value.trim(),
-        situation: document.getElementById('situation').value,
-        role: document.getElementById('role').value
-      };
-    }
-
-    step2NextBtn.addEventListener('click', function() {
-      const { city, situation, role } = getStep2Basics();
-      if (!city || !situation || !role) { alert('Please fill in all fields.'); return; }
-      step2.style.display = 'none';
-      if (DECISION_ENGINE_SITUATIONS.includes(situation)) {
-        step3.style.display = 'block';
-        setProgress(3);
-      } else {
-        // Divorce / other: skip decision questions, show a generic (non-legal-path) recommendation.
-        renderRecommendation(buildGenericRecommendation(situation));
-        step4.style.display = 'block';
-        setProgress(4);
-      }
-    });
-
-    step2SkipBtn.addEventListener('click', async function() {
-      const { city, situation, role } = getStep2Basics();
-      if (!city || !situation || !role) { alert('Please fill in your city, situation, and role first.'); return; }
-      const confirmed = confirm('Skip the recommendation and connect you with a specialist now?');
-      if (!confirmed) return;
-      await submitFinal({ path: 'quick_referral' }, this, 'Connecting…');
-    });
-
-    backBtn3.addEventListener('click', function() {
-      step3.style.display = 'none';
-      step2.style.display = 'block';
-      setProgress(2);
-    });
-
-    step3NextBtn.addEventListener('click', function() {
-      const trustStatus = document.getElementById('trust-status').value;
-      const primaryResidence = document.getElementById('primary-residence').value;
-      const propertyValue = document.getElementById('property-value').value;
-      const heirAgreement = document.getElementById('heir-agreement').value;
-      if (!trustStatus || !primaryResidence || !propertyValue || !heirAgreement) {
-        alert('Please answer all four questions.');
-        return;
-      }
-      const timeline = document.getElementById('timeline').value;
-      const rec = buildRecommendation({ trustStatus, primaryResidence, propertyValue, heirAgreement, timeline });
-      renderRecommendation(rec);
-      step3.style.display = 'none';
-      step4.style.display = 'block';
-      setProgress(4);
-    });
-
-    backBtn4.addEventListener('click', function() {
-      const { situation } = getStep2Basics();
-      step4.style.display = 'none';
-      if (DECISION_ENGINE_SITUATIONS.includes(situation)) {
-        step3.style.display = 'block';
-        setProgress(3);
-      } else {
-        step2.style.display = 'block';
-        setProgress(2);
-      }
-    });
-
-    // --- Recommendation engine: deterministic, rule-based (not AI-generated). ---
-    // Legal-adjacent output needs to be auditable and explainable, not a black box.
-    function buildRecommendation({ trustStatus, primaryResidence, propertyValue, heirAgreement, timeline }) {
-      let legalKey, legalText;
-
-      if (trustStatus === 'yes') {
-        legalKey = 'trust_admin';
-        legalText = "Based on what you've shared, this sounds like Trust Administration rather than probate. As successor trustee, you can typically move forward with selling once you have your Certification of Trust, without needing probate court involvement.";
-      } else if (primaryResidence === 'yes' && propertyValue === 'under750') {
-        legalKey = 'uncertain';
-        legalText = "A simplified California court petition may be available for a qualifying California primary residence if the owner died on or after April 1, 2025 and the appraised value is $750,000 or less. Your answers don't establish eligibility. Ask a probate attorney to confirm whether this or another transfer procedure applies.";
-      } else if (primaryResidence === 'yes' && (propertyValue === '750to1.5m' || propertyValue === 'over1.5m')) {
-        legalKey = 'uncertain';
-        legalText = "If the appraised value exceeds the applicable limit, California's simplified primary-residence petition is not available. Your estimate alone doesn't establish whether formal probate is required. A probate attorney can check the applicable limit and other transfer options.";
-      } else if (primaryResidence === 'no') {
-        legalKey = 'uncertain';
-        legalText = "California's simplified primary-residence petition does not apply to a property that wasn't the decedent's primary residence. Another transfer process may still be available. A probate attorney can confirm which options apply before you list the property.";
-      } else {
-        legalKey = 'uncertain';
-        legalText = "Based on what you've shared, we can't be fully certain yet whether this requires full probate or qualifies for a simplified process. An attorney can confirm this quickly with a few more details.";
-      }
-
-      let dispositionText;
-      if (timeline === 'asap') {
-        dispositionText = "Given your timeline, it's worth comparing a traditional listing against an as-is or cash sale side by side, since speed and maximum price often involve different tradeoffs.";
-      } else {
-        dispositionText = "Since there's no urgent deadline, listing with an agent experienced in trust and probate sales typically nets the highest price.";
-      }
-
-      let key = legalKey;
-      let text = legalText + ' ' + dispositionText;
-      if (heirAgreement === 'disagree') {
-        key = 'family_disagreement_' + legalKey;
-        text = "Before anything else: situations where the people involved disagree usually benefit from a neutral third party, such as a mediator or attorney, to get everyone aligned before any property decisions are made. " + text;
-      }
-      return { key, text };
-    }
-
-    function buildGenericRecommendation(situation) {
-      if (situation === 'divorce') {
-        return {
-          key: 'divorce_generic',
-          text: "Divorce-related property sales have their own timing and disclosure considerations separate from trust or probate rules. We'll match you with a specialist experienced in divorce-related real estate for your situation."
-        };
-      }
-      return {
-        key: 'general_generic',
-        text: "We'll match you with a specialist who can help clarify the right next step for your specific situation."
-      };
-    }
-
-    function renderRecommendation(rec) {
-      document.getElementById('recommendation-box').textContent = rec.text;
-      document.getElementById('step-4').dataset.recommendationKey = rec.key;
-      document.getElementById('step-4').dataset.recommendationText = rec.text;
-    }
-
-    function collectFullPayload(extra) {
-      const fname = document.getElementById('fname').value.trim();
-      const lname = document.getElementById('lname').value.trim();
-      const phone = document.getElementById('phone').value.trim();
-      const { city, situation, role } = getStep2Basics();
-      const timeline = document.getElementById('timeline').value;
-      const heardAbout = document.getElementById('heard-about') ? (document.getElementById('heard-about').value || 'not_specified') : 'not_specified';
-      const trustStatus = document.getElementById('trust-status') ? document.getElementById('trust-status').value : '';
-      const primaryResidence = document.getElementById('primary-residence') ? document.getElementById('primary-residence').value : '';
-      const propertyValue = document.getElementById('property-value') ? document.getElementById('property-value').value : '';
-      const heirAgreement = document.getElementById('heir-agreement') ? document.getElementById('heir-agreement').value : '';
-      const step4El = document.getElementById('step-4');
-      return Object.assign({
-        timestamp: new Date().toISOString(),
-        status: 'complete',
-        name: fname + ' ' + lname,
-        phone, city, situation, role,
-        timeline: timeline || 'Not specified',
-        trust_status: trustStatus, primary_residence: primaryResidence,
-        property_value: propertyValue, heir_agreement: heirAgreement,
-        recommendation_key: step4El.dataset.recommendationKey || '',
-        recommendation_text: step4El.dataset.recommendationText || '',
-        self_reported_source: heardAbout,
-        source: new URLSearchParams(window.location.search).get('src') || 'direct'
-      }, extra || {});
-    }
-
-    let finalSubmissionPending = false;
-
-    function showSubmissionError(button) {
-      const message = document.createElement('p');
-      message.id = 'submission-error';
-      message.className = 'form-subtitle';
-      message.setAttribute('role', 'alert');
-      message.style.marginTop = '0.75rem';
-      message.textContent = "We couldn't confirm your request. Your answers are still here. Please try again.";
-      button.insertAdjacentElement('afterend', message);
-    }
-
-    async function submitFinal(extra, button, pendingLabel) {
-      if (finalSubmissionPending) return;
-      const payload = collectFullPayload(extra);
-      const label = button.textContent;
-      const controls = [step2SkipBtn, submitBtn, emailRecBtn, backBtn, backBtn4, step2NextBtn];
-      const disabledBefore = controls.map(control => control.disabled);
-      document.getElementById('submission-error')?.remove();
-      finalSubmissionPending = true;
-      button.textContent = pendingLabel;
-      controls.forEach(control => { control.disabled = true; });
-      try {
-        const deliveryEndpoint = (extra.path === 'quick_referral' || extra.path === 'connect_specialist') ? SELLER_ENDPOINT : FORM_ENDPOINT;
-        const response = await fetch(deliveryEndpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (!response.ok) {
-          showSubmissionError(button);
-          return;
-        }
-        const isEmailRequest = extra.path === 'email_recommendation';
-        document.getElementById('success-title').textContent = 'Request received.';
-        document.getElementById('success-text').textContent = isEmailRequest
-          ? 'We received your request to email your recommendation to ' + extra.email + '.'
-          : 'We received your request for a specialist introduction.';
-        document.getElementById('want-more-detail-btn').style.display = extra.path === 'quick_referral' ? 'block' : 'none';
-        formState.style.display = 'none';
-        successState.style.display = 'block';
-      } catch (err) {
-        showSubmissionError(button);
-      } finally {
-        finalSubmissionPending = false;
-        button.textContent = label;
-        controls.forEach((control, i) => { control.disabled = disabledBefore[i]; });
-      }
-    }
-
-    emailRecBtn.addEventListener('click', async function() {
-      const email = document.getElementById('rec-email');
-      if (!email.value.trim() || !email.checkValidity()) { alert('Please enter a valid email address.'); return; }
-      await submitFinal({ path: 'email_recommendation', email: email.value.trim() }, this, 'Sending…');
-    });
-
-    submitBtn.addEventListener('click', async function() {
-      const fname = document.getElementById('fname').value.trim();
-      const lname = document.getElementById('lname').value.trim();
-      const phone = document.getElementById('phone').value.trim();
-      if (!fname || !lname || !phone) { alert('Please fill in your name and phone number.'); return; }
-      await submitFinal({ path: 'connect_specialist' }, this, 'Connecting…');
-    });
-
-    document.getElementById('want-more-detail-btn').addEventListener('click', function() {
-      // Re-enter the flow after a quick submission, using the situation/role already given.
-      // This is a genuine follow-up, so it submits again on completion with fuller detail.
-      successState.style.display = 'none';
-      formState.style.display = 'block';
-      const { situation } = getStep2Basics();
-      if (DECISION_ENGINE_SITUATIONS.includes(situation)) {
-        step3.style.display = 'block';
-        setProgress(3);
-      } else {
-        renderRecommendation(buildGenericRecommendation(situation));
-        step4.style.display = 'block';
-        setProgress(4);
-      }
-    });
   </script>
 
 </body>

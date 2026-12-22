@@ -1,0 +1,119 @@
+name: Public seller journey checks
+on:
+  schedule:
+    - cron: '27 */6 * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: public-seller-journey
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read public pages and verify seller paths
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from urllib.parse import urljoin, urlparse, parse_qs
+          from urllib.request import Request, build_opener, HTTPRedirectHandler
+          from urllib.error import HTTPError, URLError
+          import concurrent.futures
+          import sys
+
+          W = 'https://wolfallies.com'
+          A = 'https://askplevy.com'
+          hosts = {'wolfallies.com', 'www.wolfallies.com', 'askplevy.com', 'www.askplevy.com'}
+
+          def allowed(url):
+              u = urlparse(url)
+              return u.scheme == 'https' and u.netloc in hosts
+
+          class PublicRedirects(HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  if not allowed(newurl):
+                      raise ValueError('redirect left the public site allowlist')
+                  return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids, self.links = set(), []
+                  self.city_required = False
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if a.get('id'):
+                      self.ids.add(a['id'])
+                  if tag == 'a' and a.get('href'):
+                      self.links.append(a['href'])
+                  if tag == 'input' and a.get('id') == 'intro-city':
+                      self.city_required = 'required' in a and not a.get('value')
+
+          def parse(url):
+              if not allowed(url):
+                  raise ValueError('URL left the public site allowlist')
+              req = Request(url, headers={'User-Agent':'WolfAllies-PublicSiteCheck/1.0',
+                                          'Accept':'text/html'}, method='GET')
+              with build_opener(PublicRedirects()).open(req, timeout=12) as response:
+                  if response.status != 200 or response.headers.get_content_type() != 'text/html':
+                      raise ValueError(f'unexpected status/type: {response.status}')
+                  body = response.read(2_000_001)
+                  if len(body) > 2_000_000:
+                      raise ValueError('HTML exceeds expected size')
+                  p = Page()
+                  p.feed(body.decode(response.headers.get_content_charset() or 'utf-8', 'replace'))
+                  return response.url, p
+
+          cases = {
+              W + '/': (W + '/property-transition-assessment', None),
+              W + '/who-signs-listing-agreement-trust-sale-california': (W + '/property-transition-assessment', None),
+              W + '/sibling-disputes-inherited-property-california': (W + '/property-transition-assessment', None),
+              A + '/': None,
+              A + '/selling-inherited-home-california': (W + '/property-transition-assessment', 'askplevy-selling-inherited-home'),
+          }
+
+          def check(case):
+              url, expected = case
+              try:
+                  final, page = parse(url)
+                  if any(urlparse(urljoin(final, link)).path.rstrip('/') in
+                         {'/attorney-referral', '/attorney-referral.html', '/legal-intake', '/legal-consultation'}
+                         for link in page.links):
+                      raise ValueError('retired legal inquiry linked from public seller page')
+                  if expected:
+                      base, source = expected
+                      targets = []
+                      for link in page.links:
+                          dest = urljoin(final, link)
+                          u = urlparse(dest)
+                          q = parse_qs(u.query)
+                          if (u._replace(query='', fragment='').geturl() == base
+                              and q.get('intent') == ['agent']
+                              and len(q.get('src', [])) == 1
+                              and (source is None or q['src'] == [source])):
+                              targets.append(dest)
+                      if not targets:
+                          raise ValueError('no matching tagged short seller-form link')
+                      dest_final, target = parse(targets[0])
+                      if (parse_qs(urlparse(dest_final).query) != parse_qs(urlparse(targets[0]).query)
+                          or not target.city_required
+                          or not {'short-referral-form', 'short-referral-submit'} <= target.ids):
+                          raise ValueError('seller form markup, city, or source parameters changed')
+                  return f'PASS {url}', True
+              except HTTPError as exc:
+                  if exc.code in (401, 403, 429):
+                      return f'INCONCLUSIVE {url}: HTTP {exc.code} access/rate response; not proof of outage', False
+                  return f'OBSERVED HTTP {exc.code} {url}: {exc.geturl()}', False
+              except (URLError, TimeoutError, OSError) as exc:
+                  return f'INCONCLUSIVE {url}: network/transport: {exc}', False
+              except ValueError as exc:
+                  return f'OBSERVED MISMATCH {url}: {exc}', False
+
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+              results = list(pool.map(check, cases.items()))
+          for line, ok in results:
+              print(line)
+          sys.exit(0 if all(ok for _, ok in results) else 1)
+          PY

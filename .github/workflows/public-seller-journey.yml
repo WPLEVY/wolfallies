@@ -70,6 +70,8 @@ jobs:
               W + '/': (W + '/property-transition-assessment', None),
               W + '/who-signs-listing-agreement-trust-sale-california': (W + '/property-transition-assessment', None),
               W + '/sibling-disputes-inherited-property-california': (W + '/property-transition-assessment', None),
+              W + '/inherited-home-guide': (W + '/property-transition-assessment',
+                  ('inherited-home-guide-agent', 'inherited-home-guide-sidebar')),
               A + '/': None,
               A + '/selling-inherited-home-california': (W + '/property-transition-assessment', 'askplevy-selling-inherited-home'),
           }
@@ -84,23 +86,40 @@ jobs:
                       raise ValueError('retired legal inquiry linked from public seller page')
                   if expected:
                       base, source = expected
-                      targets = []
+                      required = source if isinstance(source, tuple) else (() if source is None else (source,))
+                      targets = {}
                       for link in page.links:
                           dest = urljoin(final, link)
                           u = urlparse(dest)
                           q = parse_qs(u.query)
                           if (u._replace(query='', fragment='').geturl() == base
                               and q.get('intent') == ['agent']
-                              and len(q.get('src', [])) == 1
-                              and (source is None or q['src'] == [source])):
-                              targets.append(dest)
-                      if not targets:
+                              and len(q.get('src', [])) == 1):
+                              targets.setdefault(q['src'][0], dest)
+                      if not targets and not required:
                           raise ValueError('no matching tagged short seller-form link')
-                      dest_final, target = parse(targets[0])
-                      if (parse_qs(urlparse(dest_final).query) != parse_qs(urlparse(targets[0]).query)
-                          or not target.city_required
-                          or not {'short-referral-form', 'short-referral-submit'} <= target.ids):
-                          raise ValueError('seller form markup, city, or source parameters changed')
+                      results = []
+                      for tag in required or (next(iter(targets)),):
+                          if tag not in targets:
+                              results.append(f'OBSERVED MISMATCH {tag}: missing tagged seller link')
+                              continue
+                          dest = targets[tag]
+                          try:
+                              dest_final, target = parse(dest)
+                              if (dest_final.split('?', 1)[0] != base
+                                  or parse_qs(urlparse(dest_final).query) != parse_qs(urlparse(dest).query)
+                                  or not target.city_required
+                                  or not {'short-referral-form', 'short-referral-submit'} <= target.ids):
+                                  raise ValueError('seller form markup, city, or source parameters changed')
+                          except HTTPError as exc:
+                              kind = 'INCONCLUSIVE' if exc.code in (401, 403, 429) else 'OBSERVED'
+                              results.append(f'{kind} {tag}: HTTP {exc.code}')
+                          except (URLError, TimeoutError, OSError) as exc:
+                              results.append(f'INCONCLUSIVE {tag}: network/transport: {exc}')
+                          except ValueError as exc:
+                              results.append(f'OBSERVED MISMATCH {tag}: {exc}')
+                      if results:
+                          return f'{url}: ' + '; '.join(results), False
                   return f'PASS {url}', True
               except HTTPError as exc:
                   if exc.code in (401, 403, 429):

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Complete California Executor Guide: Probate Real Property Step by Step | Wolf Allies</title>
-  <meta name="description" content="The definitive guide for California executors managing real property through probate, authority, court process, pricing, IAEA, overbids, taxes, and distributions. Written by a CA real estate broker and attorney." />
+  <meta name="description" content="California probate real property guide: court appointment, sale authority, IAEA, confirmation, overbids, taxes and distribution." />
   <link rel="canonical" href="https://wolfallies.com/california-executor-guide" />
   <script type="application/ld+json">
 {
@@ -62,20 +62,20 @@
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".answer-text", ".answer-box", ".faq-a"]}
+  "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".article-intro"]}
 }
 </script>
-  <meta name="last-modified" content="2026-06-23">
+  <meta name="last-modified" content="2026-12-29">
   <meta property="og:type" content="article" />
   <meta property="og:title" content="The Complete California Executor Guide: Probate Real Property Step by Step | Wolf Allies" />
-  <meta property="og:description" content="The definitive guide for California executors managing real property through probate, authority, court process, pricing, IAEA, overbids, taxes, and distributions. Written by a CA real estate broker and attorney." />
+  <meta property="og:description" content="California probate real property guide: court appointment, sale authority, IAEA, confirmation, overbids, taxes and distribution." />
   <meta property="og:url" content="https://wolfallies.com/california-executor-guide" />
   <meta property="og:site_name" content="Wolf Allies" />
   <meta property="og:image" content="https://wolfallies.com/william-plevy-photo.jpg" />
   <meta property="article:author" content="William B. Plevy" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="The Complete California Executor Guide: Probate Real Property Step by Step | Wolf Allies" />
-  <meta name="twitter:description" content="The definitive guide for California executors managing real property through probate, authority, court process, pricing, IAEA, overbids, taxes, and distributions. Written by a CA real estate broker and attorney." />
+  <meta name="twitter:description" content="California probate real property guide: court appointment, sale authority, IAEA, confirmation, overbids, taxes and distribution." />
   <meta name="twitter:image" content="https://wolfallies.com/william-plevy-photo.jpg" />
   <meta name="author" content="William B. Plevy" />
   <script type="application/ld+json">
@@ -83,7 +83,7 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "The Complete California Executor Guide: Probate Real Property Step by Step",
-    "description": "The definitive guide for California executors navigating probate real property, from court appointment through final distribution.",
+    "description": "A guide to California probate real property, from court appointment through sale and final distribution.",
     "author": {
       "@type": "Person",
       "name": "William B. Plevy",
@@ -91,7 +91,7 @@
       "hasCredential": "DRE #01956776"
     },
     "publisher": { "@type": "Organization", "name": "Wolf Allies", "url": "https://wolfallies.com" },
-    "dateModified": "2026-06-01"
+    "dateModified": "2026-12-29"
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -115,6 +115,8 @@
     .nav-link.active { color: var(--sage); font-weight: 500; }
 
     .page-wrap { max-width: 1100px; margin: 0 auto; padding: 8rem 6rem 6rem; display: grid; grid-template-columns: 1fr 340px; gap: 5rem; align-items: start; }
+    .page-wrap > article, .sidebar { min-width: 0; }
+    article a { color: var(--sage); }
     .breadcrumb { font-size: 0.75rem; color: var(--stone); margin-bottom: 1.5rem; }
     .breadcrumb a { color: var(--sage); text-decoration: none; }
     .article-eyebrow { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem; }
@@ -146,7 +148,10 @@
     .step-num { font-family: var(--serif); font-size: 1.4rem; font-weight: 300; color: rgba(92,107,82,0.25); line-height: 1; flex-shrink: 0; width: 1.5rem; margin-top: 0.1rem; }
     .step-content h4 { font-family: var(--sans); font-size: 0.88rem; font-weight: 500; color: var(--ink); margin-bottom: 0.3rem; }
     .step-content p { font-size: 0.83rem; margin-bottom: 0; }
-    table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.85rem; }
+    table { width: 100%; border-collapse: collapse; margin: 0; font-size: 0.85rem; }
+    .table-scroll { overflow-x: auto; max-width: 100%; margin: 1.5rem 0; }
+    .table-scroll table { min-width: 0; }
+    @media (max-width: 900px) { .table-scroll table { min-width: 520px; } }
     th { background: rgba(92,107,82,0.08); padding: 0.75rem 1rem; text-align: left; font-weight: 500; color: var(--ink); border: 1px solid var(--border); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
     td { padding: 0.75rem 1rem; border: 1px solid var(--border); color: var(--stone); font-weight: 300; line-height: 1.5; vertical-align: top; }
     tr:nth-child(even) td { background: rgba(250,247,242,0.5); }
@@ -160,8 +165,9 @@
     .faq-list { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; margin: 1.5rem 0; }
     .faq-item { border-bottom: 1px solid var(--border); }
     .faq-item:last-child { border-bottom: none; }
-    .faq-q { font-size: 0.9rem; font-weight: 500; color: var(--ink); padding: 1rem 1.25rem; cursor: pointer; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; background: white; transition: background 0.15s; line-height: 1.4; }
+    .faq-q { width: 100%; border: 0; text-align: left; font-family: var(--sans); font-size: 0.9rem; font-weight: 500; color: var(--ink); padding: 1rem 1.25rem; cursor: pointer; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; background: white; transition: background 0.15s; line-height: 1.4; }
     .faq-q:hover { background: var(--warm-white); }
+    .faq-q:focus-visible, .table-scroll:focus-visible { outline: 2px solid var(--sage); outline-offset: -2px; }
     .faq-a { font-size: 0.85rem; color: var(--stone); font-weight: 300; line-height: 1.75; padding: 0 1.25rem 1.1rem; background: white; display: none; }
     .faq-item.open .faq-a { display: block; }
     .faq-arrow { color: var(--sage); font-size: 0.8rem; transition: transform 0.2s; flex-shrink: 0; margin-top: 0.15rem; }
@@ -209,7 +215,8 @@
     .footer-disclaimer { font-size: 0.68rem; color: rgba(61,61,56,0.5); max-width: 260px; text-align: right; line-height: 1.5; 
       text-wrap: balance;
     }
-    @media (max-width: 900px) { .nav-links { display: none !important; } nav { padding: 1rem 1.5rem; } .nav-tagline { display: none; } .page-wrap { grid-template-columns: 1fr; padding: 6rem 1.5rem 4rem; gap: 3rem; } .sidebar { position: static; } footer { padding: 1.75rem 1.5rem; flex-direction: column; text-align: center; } .footer-disclaimer { text-align: center; max-width: 100%; } .form-row { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .nav-links { display: none !important; } nav { padding: 1rem 1.5rem; } .nav-tagline { display: none; } .page-wrap { grid-template-columns: 1fr; padding: 6rem 1.5rem 4rem; gap: 3rem; } .sidebar { position: static; max-height: none; overflow-y: visible; } footer { padding: 1.75rem 1.5rem; flex-direction: column; text-align: center; } .footer-disclaimer { text-align: center; max-width: 100%; } .form-row { grid-template-columns: 1fr; } }
+    @media (max-width: 360px) { nav { padding: 1rem; gap: 0.5rem; } .nav-cta { padding: 0.65rem 1rem; } }
   </style>
 
   <script type="application/ld+json">
@@ -237,7 +244,7 @@
 <nav>
   <a href="/" class="nav-logo">Wolf <span>Allies</span><span class="nav-tagline">Estate &amp; Trust Property Specialists</span></a>
   <div class="nav-links"><a href="/prop-19-calculator" class="nav-link">Prop 19 Calculator</a><a href="/california-trustee-guide" class="nav-link">Trustee Guide</a><a href="/california-executor-guide" class="nav-link active">Executor Guide</a><a href="/faq" class="nav-link">FAQ</a></div>
-  <a href="#connect" class="nav-cta">Get Connected</a>
+  <a href="/property-transition-assessment?src=executor-guide-nav&amp;intent=agent" class="nav-cta">Get Connected</a>
 </nav>
 
 <div class="page-wrap">
@@ -247,11 +254,11 @@
   <h1>The Complete California<br><em>Executor Guide:</em> Probate<br>Real Property Step by Step</h1>
   <div class="article-meta">
     <span>By William B. Plevy, California Real Estate Broker · DRE #01956776</span>
-    <span>Updated June 2026</span>
-    <span>Comprehensive reference · 40 min read</span>
+    <span>Updated December 2026</span>
+    <span>Comprehensive reference</span>
   </div>
 
-  <p class="article-intro">You've been named executor of a California estate. Whether you were expecting this or it arrived without warning, you now hold legal authority, and significant responsibility, over the estate's assets, including real property. For most executors, selling real property is the largest, most complex, and highest-stakes task of the entire administration. This guide covers everything you need to know: how to establish your authority, navigate the probate process, sell estate property effectively, manage taxes, and bring the administration to a proper close. It is written from the perspective of a California real estate broker and attorney who has guided executors through exactly this process.</p>
+  <p class="article-intro">Being named executor of a California estate is not the same as having authority to administer it. This guide explains appointment and Letters, sale authority, court procedures, property preparation, pricing, taxes and distribution.</p>
 
   <div class="toc">
     <div class="toc-title">Complete Table of Contents</div>
@@ -259,15 +266,15 @@
       <li><a href="#what-is-executor">What is an executor and how does the role begin?</a></li>
       <li><a href="#first-steps">Your first steps, what to do before filing for probate</a></li>
       <li><a href="#filing-probate">Filing for probate, the petition process</a></li>
-      <li><a href="#letters-testamentary">Letters Testamentary, your authority document</a></li>
-      <li><a href="#iaea">IAEA authority, the most important decision in probate</a></li>
+      <li><a href="#letters-testamentary">Letters, your authority document</a></li>
+      <li><a href="#iaea">IAEA authority and sale procedures</a></li>
       <li><a href="#probate-referee">The probate referee appraisal</a></li>
       <li><a href="#creditors">Notifying creditors and paying debts</a></li>
       <li><a href="#listing">Listing estate real property, when and how</a></li>
       <li><a href="#pricing">Pricing probate property, the 90% rule and beyond</a></li>
       <li><a href="#court-confirmation">The court confirmation process</a></li>
       <li><a href="#overbid">The overbid process, explained in detail</a></li>
-      <li><a href="#iaea-sale">Selling under IAEA, the faster path</a></li>
+      <li><a href="#iaea-sale">Selling under full IAEA authority</a></li>
       <li><a href="#choosing-agent">Choosing the right probate real estate agent</a></li>
       <li><a href="#closing">Closing the probate sale</a></li>
       <li><a href="#taxes">Estate and probate taxes</a></li>
@@ -284,15 +291,15 @@
 
   <div class="definition-box">
     <div class="definition-term">Executor (Personal Representative)</div>
-    <div class="definition-text">In California, an executor is the person named in a will to manage the estate of a deceased person through the probate process. If there is no will, or if the named executor cannot serve, the court appoints an administrator. Both roles are often referred to collectively as "personal representative." The executor's authority is granted by the probate court, not by the will itself, and is evidenced by Letters Testamentary issued after the initial court hearing.</div>
+    <div class="definition-text">A court-appointed executor administers the probate estate when nominated under a will and appointed by the court. If the nominated executor cannot serve or there is no executor named in a will, the court may appoint an administrator. Both are personal representatives. Authority generally begins when the appointment becomes effective upon issuance of Letters (<a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=8400">§8400</a>).</div>
   </div>
 
-  <p>Unlike a successor trustee, whose authority derives from the trust document and takes effect immediately upon the grantor's death, an executor's authority does not begin until the probate court formally appoints them. This court-granted authority is what distinguishes probate administration from trust administration, and it is the reason probate takes longer and costs more.</p>
+  <p>A nominated executor ordinarily cannot administer the estate until the court issues Letters. Before appointment becomes effective, the nominated executor may pay funeral expenses and take necessary measures to preserve estate property under <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=8400">§8400</a>. A successor trustee's authority instead depends on the trust terms, applicable law and acceptance of office.</p>
 
-  <p>When someone dies owning real property in their individual name, without a trust, without joint tenancy, without a beneficiary designation, that property must generally pass through California probate before it can be transferred or sold. The probate court supervises the process to protect creditors, ensure proper accounting, and verify that assets are distributed correctly under the will or California's intestate succession laws.</p>
+  <p>Individually titled real property may require probate. Trust ownership, survivorship, a valid transfer-on-death deed, spousal property procedures or simplified succession can change the required process. Confirm title and the available procedure with counsel before sale.</p>
 
   <h3>When Probate is Required for Real Property</h3>
-  <p>California probate is required for real property when: the property was held solely in the deceased's individual name, no other transfer mechanism applies, and the property doesn't qualify for a simplified transfer procedure. Since April 2025, a decedent's qualifying primary residence valued up to $750,000 (gross value) may use a simplified succession petition instead of full probate under Assembly Bill 2016; other real property remains subject to a much lower threshold. Confirm which threshold applies to your specific situation with a probate attorney. Joint tenancy with right of survivorship, community property with right of survivorship, and property held in a living trust all transfer outside of probate. When the deed shows only the deceased's name with no surviving co-owner and no trust designation, probate is almost certainly required.</p>
+  <p>For deaths April 1, 2025 through March 31, 2028, the decedent's interest in a qualifying California primary residence with gross value of no more than $750,000 may qualify for a simplified succession petition under Probate Code §§13150–13157, subject to statutory conditions, including waiting and petition requirements. Other property and different dates may have different limits. See the <a href="https://courts.ca.gov/sites/default/files/courts/default/2024-11/de310.pdf">Judicial Council petition (DE-310)</a> and consult probate counsel.</p>
 
   <h2 id="first-steps">Your First Steps, <em>What to Do Before Filing for Probate</em></h2>
 
@@ -301,320 +308,321 @@
       <div class="step-num">1</div>
       <div class="step-content">
         <h4>Secure the estate's real property immediately</h4>
-        <p>Change locks, maintain utilities, verify insurance is in force, and address any urgent maintenance issues. Notify the homeowner's insurance company of the death, some policies have notification requirements. A vacant property is a liability; act quickly.</p>
+        <p>If authorized, secure vacant property, maintain necessary utilities and insurance, and address urgent maintenance. Ask the insurer about vacancy and notification requirements. If occupied, do not change locks, remove occupants or shut off utilities to force departure; consult counsel. Before appointment a nominated executor's authority is limited to specified preservation and expense powers.</p>
       </div>
     </li>
     <li class="step-item">
       <div class="step-num">2</div>
       <div class="step-content">
         <h4>Locate the original will</h4>
-        <p>Find the original will, not a copy. The probate court requires the original. Common locations: safe deposit box, home safe, attorney's office, or with a family member. If you cannot find the original, an attorney can advise on next steps.</p>
+        <p>Locate the original will if possible, such as through the decedent's records or attorney. If missing, counsel can evaluate whether a copy or other evidence can be used in probate.</p>
       </div>
     </li>
     <li class="step-item">
       <div class="step-num">3</div>
       <div class="step-content">
         <h4>Order death certificates</h4>
-        <p>Order at least 10-12 certified copies from the funeral home or county vital records office. The court, every financial institution, government agencies, and the title company will each require an original certified copy.</p>
+        <p>Ask the court, institutions and title or escrow how many certified copies are needed.</p>
       </div>
     </li>
     <li class="step-item">
       <div class="step-num">4</div>
       <div class="step-content">
         <h4>Hire a probate attorney</h4>
-        <p>California probate involves court filings, hearings, legal notices, and documents that require expertise to prepare correctly. Executor errors can create personal liability. A probate attorney's fees are paid from estate assets, not your personal funds, and are set by California statute.</p>
+        <p>Consult probate counsel about court filings, notices, deadlines and authority. Ordinary legal services may qualify for estate-paid compensation under California law, subject to court approval.</p>
       </div>
     </li>
     <li class="step-item">
       <div class="step-num">5</div>
       <div class="step-content">
         <h4>Do not distribute anything yet</h4>
-        <p>Before you have court authority and before creditors have been paid, distributing estate assets, even personal property of modest value, can create personal liability. Wait until you have Letters Testamentary and have addressed creditor claims.</p>
+        <p>Do not distribute estate assets prematurely. Confirm authority, required procedures, creditor obligations, taxes and adequate reserves with counsel before distributing.</p>
       </div>
     </li>
   </ul>
 
   <h2 id="filing-probate">Filing for Probate, <em>The Petition Process</em></h2>
 
-  <p>Probate begins when you file a petition with the Superior Court in the county where the deceased resided at the time of death. For most Southern California estate property, this means the Los Angeles Superior Court (Probate Division), the San Diego Superior Court, or the Orange County Superior Court.</p>
+  <p>File the petition in the proper Superior Court, generally the county where the decedent resided at death; special venue rules may apply.</p>
 
   <h3>What the Petition Includes</h3>
-  <p>The petition for probate includes: the original will (if any), a certified copy of the death certificate, a list of the deceased's heirs and beneficiaries, an estimate of the estate's gross value, and the required court filing fees. Your probate attorney prepares these documents.</p>
+  <p>The petition identifies the decedent, interested persons, estimated estate and requested authority, with applicable documents and fees. See <a href="https://selfhelp.courts.ca.gov/jcc-form/DE-111">Petition for Probate (DE-111)</a>.</p>
 
   <h3>The Initial Hearing</h3>
-  <p>After the petition is filed, the court sets an initial hearing date, typically 4 to 8 weeks later in most California counties. At this hearing, the judge reviews the petition, admits the will to probate (verifying its authenticity), formally appoints you as executor, and issues Letters Testamentary. This hearing is also when IAEA authority, the most important early determination in the case, is requested and granted or denied.</p>
+  <p>The court sets a hearing after filing. If requirements are met, the court may appoint the personal representative and grant requested independent authority. Appointment becomes effective upon issuance of Letters, which may require additional steps.</p>
 
   <h3>The Publication Requirement</h3>
-  <p>California law requires that notice of the probate be published in a local newspaper of general circulation at least once a week for three consecutive weeks. This notice informs creditors that the estate is in probate and that they have a limited time to file claims. Your probate attorney handles this publication requirement.</p>
+  <p>California requires publication of notice of the petition in a qualifying newspaper. Under <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=8121">§8121</a>, three publications with at least five intervening days between the first and last (excluding those dates) are sufficient; the first publication must occur at least 15 days before the hearing.</p>
 
-  <h2 id="letters-testamentary">Letters Testamentary, <em>Your Authority Document</em></h2>
+  <h2 id="letters-testamentary">Letters, <em>Your Authority Document</em></h2>
 
   <div class="definition-box">
-    <div class="definition-term">Letters Testamentary</div>
-    <div class="definition-text">Letters Testamentary (or Letters of Administration if there is no will) is the court-issued document that gives the executor legal authority to act on behalf of the estate. Without this document, you cannot access estate bank accounts, sell estate real property, or take any other substantive action. It is the equivalent of a trustee's Certification of Trust, but issued by a court rather than the trust document itself.</div>
+    <div class="definition-term">Letters Testamentary or Letters of Administration</div>
+    <div class="definition-text">Letters establish the effective appointment of the personal representative and the authority granted by the court. See the <a href="https://courts.ca.gov/sites/default/files/courts/default/2024-11/de150.pdf">Judicial Council Letters form (DE-150)</a>.</div>
   </div>
 
-  <p>Letters Testamentary are issued by the court at the initial hearing after you are formally appointed as executor. You will need multiple certified copies, typically 6 to 8. Every institution that controls estate assets will require an original certified copy before allowing you to operate on the estate's behalf.</p>
+  <p>An executor may receive Letters Testamentary; an administrator generally receives Letters of Administration. Ask institutions for certified copies as needed.</p>
 
-  <p>The scope of your authority under Letters Testamentary depends on whether the court grants IAEA authority (discussed below). Without IAEA authority, you have the power to manage estate assets but must obtain court confirmation for major transactions including real property sales. With IAEA authority, you can sell real property through a simplified notice process rather than court confirmation.</p>
+  <p>Full independent administration authority may permit sale without ordinary confirmation, subject to statutory requirements. Limited or no independent authority generally requires court confirmation of real property sales. Verify the Letters, applicable orders and <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=10501">§10501</a> and <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=10503">§10503</a>.</p>
 
-  <h2 id="iaea">IAEA Authority, <em>The Most Important Decision in Probate</em></h2>
+  <h2 id="iaea">IAEA Authority, <em>How It Affects the Sale</em></h2>
 
-  <p>The Independent Administration of Estates Act (IAEA) is California's mechanism for allowing executors to manage and sell estate assets with reduced court supervision. Requesting IAEA authority at the initial hearing is one of the most important decisions in a California probate administration.</p>
+  <p>The Independent Administration of Estates Act (IAEA) permits qualifying estate transactions with reduced court supervision. The court may grant full or limited authority.</p>
 
   <h3>What IAEA Authority Allows</h3>
-  <p>With full IAEA authority, a personal representative can generally sell estate real property without the ordinary court-confirmation process. When a Notice of Proposed Action is required, it must be provided to the persons entitled to notice under the Probate Code at least 15 days before the stated proposed-action date, unless notice is properly waived or another statutory exception applies. If no valid objection is made, the sale closes like a standard real estate transaction. This can reduce the probate sale timeline by 2 to 4 months and eliminate the uncertainty of the overbid process.</p>
-  <p style="font-size:0.82rem;color:var(--sage);font-weight:500;">California authority: Probate Code §§10503, 10580&ndash;10586 &mdash; full IAEA authority and the Notice of Proposed Action requirements.</p>
+  <p>With full IAEA authority, a personal representative can generally sell estate real property without ordinary confirmation after satisfying applicable notice and other requirements, unless an objection, restraining order or statutory exception requires court procedure. Avoiding a separate confirmation hearing may affect timing, but each estate differs.</p>
+  <p style="font-size:0.82rem;color:var(--sage);font-weight:500;">California authority: Probate Code <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=10503">§10503</a>, <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=10580">§10580</a>–<a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=10586">§10586</a>, <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=10589">§10589</a>.</p>
 
   <h3>How to Get IAEA Authority</h3>
   <p>IAEA authority must be requested from and granted by the probate court. A personal representative may request either full or limited authority in the petition for appointment or in a later petition. An interested person may object, but an objection does not automatically defeat the request. Under Probate Code §10452, the court generally grants the requested authority unless an objecting party establishes good cause to deny or limit it. The decedent's will may also restrict independent administration.</p>
-  <p style="font-size:0.82rem;color:var(--sage);font-weight:500;">California authority: Probate Code §§10450, 10452 &mdash; IAEA authority and the good-cause standard for objections.</p>
+  <p style="font-size:0.82rem;color:var(--sage);font-weight:500;">California authority: Probate Code <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=10450">§10450</a> and <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=10452">§10452</a>.</p>
 
   <div class="callout">
     <div class="callout-title">Strategic Note</div>
-    <p>Executors commonly request full IAEA authority in the initial petition. The court decides the request, an objection does not automatically defeat it (Probate Code §10452), and the will may restrict independent administration. The time and cost savings from avoiding court confirmation on the property sale are substantial. Your probate attorney should include this request in the initial petition.</p>
+    <p>Discuss whether to request full or limited IAEA authority with estate counsel.</p>
   </div>
 
   <h3>IAEA Limitations</h3>
-  <p>Even with IAEA authority, certain transactions are not permitted without court approval, including selling property to the executor personally, certain self-dealing transactions, and situations where the sale price is contested by heirs. IAEA authority does not eliminate the fiduciary duties of the executor; it only changes the procedural mechanism for court oversight.</p>
+  <p>Even full IAEA may require court supervision for specified transactions, including certain transactions with the representative or their attorney, subject to statutory exceptions. An objection or restraining order can require court-supervised procedure if the representative proceeds. Limited IAEA authority generally requires court confirmation of real property sales (<a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=10501">§10501</a>, <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=10589">§10589</a>).</p>
 
   <h2 id="probate-referee">The Probate Referee <em>Appraisal</em></h2>
 
-  <p>After you are appointed as executor, the court assigns a probate referee, a licensed appraiser appointed by the California State Controller's Office, to appraise all estate assets as of the date of death. For real property, the probate referee conducts a formal appraisal and establishes the official appraised value.</p>
+  <p>A probate referee appointed by the State Controller generally appraises property requiring referee appraisal, ordinarily as of the date of death. Certain assets are appraised by the personal representative or another authorized expert. See <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=8906">§8906</a>.</p>
 
   <h3>Why the Appraisal Matters</h3>
-  <p>The probate referee's appraised value serves two functions. First, for sales requiring court confirmation, it establishes the minimum acceptable offer, any accepted offer must generally be at least 90% of the appraised value; this requirement does not apply to a sale properly made under full IAEA authority. Second, the probate referee's appraisal provides a date-of-death valuation for probate administration and may be relevant to the property's inherited income-tax basis. Inherited-property basis is generally tied to fair market value at death under federal tax law, subject to applicable exceptions and tax-reporting rules. Executors should coordinate tax-basis reporting with the estate's tax professional.</p>
-  <p style="font-size:0.82rem;color:var(--sage);font-weight:500;">California authority: Probate Code §10309 (90% requirement) and §10503 (exception under full IAEA authority).</p>
+  <p>For qualifying private sales requiring court confirmation, the appraisal and valuation date generally must be within one year of the hearing, and the offer must be at least 90% of the appraised value, subject to exceptions. A proper sale under full IAEA authority is not subject to these confirmation requirements. The date-of-death appraisal may also inform tax reporting, subject to federal tax rules.</p>
+  <p style="font-size:0.82rem;color:var(--sage);font-weight:500;">California authority: Probate Code <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=10309">§10309</a> and <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=10503">§10503</a>.</p>
 
   <h3>The Referee's Fee</h3>
-  <p>The probate referee's fee is set by California statute at 0.1% of the appraised value of the assets appraised. For a property appraised at $900,000, the referee fee is $900. This fee is an estate expense paid from estate assets.</p>
+  <p>The probate referee generally receives a commission of 0.1% of the value appraised by the referee, subject to statutory limits, plus allowable necessary expenses. A $900,000 referee-appraised asset would produce a $900 commission component before expenses or applicable limits (<a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=8961">§8961</a>, <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=8963">§8963</a>).</p>
 
   <h3>Can You Dispute the Appraisal?</h3>
-  <p>If the probate referee's appraised value seems inaccurate, either too high or too low, you can obtain an independent appraisal and petition the court to use it instead. However, this adds time and cost. Most executors accept the referee's appraisal unless there is a compelling reason to dispute it.</p>
+  <p>If valuation appears incorrect, consult counsel about statutory objections, evidence and possible reappraisal; an independent estimate does not automatically replace the official appraisal.</p>
 
   <h2 id="creditors">Notifying Creditors <em>and Paying Debts</em></h2>
 
-  <p>One of the executor's primary obligations is to identify, notify, and pay the estate's valid creditors before distributing assets to heirs. Distributing assets before paying creditors can expose you to personal liability, creditors can pursue you personally if estate assets have already been distributed.</p>
+  <p>Identify and notify creditors as required, evaluate claims and maintain sufficient estate reserves. Premature distribution can expose a representative to liability.</p>
 
   <h3>The Creditor Claim Period</h3>
-  <p>After the notice to creditors is published, creditors have a limited window to file claims against the estate, generally the later of four months from the date Letters Testamentary are issued or 60 days from the date the creditor received actual notice. Claims filed after this period are generally barred.</p>
+  <p>Under <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=9100">§9100</a>, the general claim deadline is the later of four months after Letters are first issued to a general personal representative or 60 days after notice of administration is mailed or personally delivered to the creditor, subject to other applicable limits and exceptions. Publication alone does not replace required notice to known or reasonably ascertainable creditors (<a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=9050.">§9050</a>).</p>
 
   <h3>Evaluating and Paying Claims</h3>
-  <p>As executor, you must review each creditor claim and determine whether it is valid. Valid claims include credit card debt, medical bills, mortgage balances on estate property, utility bills, and similar obligations. You must pay valid claims from estate assets before making any distributions to heirs. If the estate lacks sufficient assets to pay all claims, California law establishes a priority order for payment.</p>
+  <p>Review claims with counsel, allow or reject them as appropriate, and pay valid obligations as authorized in applicable priority order. Obtain any required distribution approval and preserve sufficient reserves.</p>
 
   <h2 id="listing">Listing Estate Real Property, <em>When and How</em></h2>
 
-  <p>One of the most important timing decisions in a probate administration is when to list estate real property for sale. The answer, in almost every case, is: as soon as you have Letters Testamentary.</p>
+  <p>Discuss a sale and begin preparation when legally authorized. Listing after effective appointment may be appropriate before administration is complete, but depends on title, authority, the need for sale, occupancy, liquidity and applicable court requirements.</p>
 
-  <h3>Why List Early</h3>
-  <p>In many estates, there is no need to wait until the entire probate administration is complete before preparing or marketing real property. The appropriate timing depends on the representative's appointment and authority, estate liquidity, appraisal status, property condition, beneficiary issues, and the sale procedure being used. You can often list the property and accept an offer well before probate is complete, you simply cannot close escrow until the court confirms the sale (or, under IAEA, until the notice period expires without a valid objection).</p>
-  <p>Listing early means you can be under contract with a buyer who is prepared to close as soon as court authority is obtained. This can reduce the total administration timeline by months. Carrying costs, property insurance, property taxes, maintenance, and utilities, accumulate every month the property sits unsold. Listing early and moving efficiently saves the estate money.</p>
+  <h3>When Early Listing May Make Sense</h3>
+  <p>An accepted offer may require court confirmation or satisfaction of full-IAEA notice and other requirements before the transaction can proceed. Coordinate with estate counsel before entering binding agreements.</p>
+  <p>Consider ongoing insurance, maintenance, property taxes, utilities and sale readiness when assessing whether and when to list. Timing should be based on the estate's circumstances, not a universal schedule.</p>
 
   <h3>Preparing the Property for Sale</h3>
-  <p>Estate properties are often sold as-is, reflecting the reality that the executor may have limited knowledge of the property's condition and limited ability to make repairs. Selling as-is is not necessarily a disadvantage, many buyers expect and price for estate property conditions, and the time and cost of making repairs often exceed the value they add to the sale price.</p>
-  <p>At minimum: clean out the property, address any obvious safety hazards, maintain landscaping, and ensure utilities are operational for showings. A home that presents reasonably well attracts better buyers and better offers than one that appears neglected.</p>
+  <p>The representative may consider selling as-is or preparing the property for sale, depending on resources and authority. An as-is sale does not eliminate applicable disclosure duties. Compare anticipated net proceeds and timing under both options.</p>
+  <p>If authorized, address safety concerns, maintain necessary utilities and consider cleanout, landscaping or repairs based on condition and estimated net proceeds. Do not disturb occupants or dispose of their property without authority.</p>
 
   <h2 id="pricing">Pricing Probate Property, <em>The 90% Rule and Beyond</em></h2>
 
-  <p>Pricing probate property involves both a legal constraint and a strategic decision. Understanding both is essential to your fiduciary duty and to maximizing estate value.</p>
+  <p>Pricing depends on market conditions, the estate's duties and the applicable probate sale procedure.</p>
 
   <h3>The 90% Rule for Court Confirmation</h3>
-  <p>For sales requiring court confirmation, the California Probate Code requires that any accepted offer be at least 90% of the probate referee's appraised value. If the property is appraised at $1,000,000, the minimum acceptable offer for court confirmation purposes is $900,000.</p>
-  <p>This is a floor, not a target. The appraised value is established as of the date of death and may not reflect current market conditions at the time of listing, which may be months later. In a rising market, the property may be worth significantly more than the appraised value. In a declining market, it may be worth less, and you may need to petition for a reappraisal if the appraised value exceeds current market value.</p>
+  <p>Under <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=10309">§10309</a>, qualifying private sales requiring court confirmation generally need an appraisal and valuation date within one year before the hearing and an offer at least 90% of the appraised value, subject to statutory exceptions. For an applicable appraisal of $1,000,000, the general minimum for confirmation is $900,000.</p>
+  <p>This is a floor for qualifying confirmation cases, not a target or universal probate-sale rule. A sale properly proceeding under full IAEA authority is not subject to that confirmation requirement (<a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=10503">§10503</a>). The appraisal may be updated when statutory conditions permit.</p>
 
   <h3>The Strategic Pricing Consideration</h3>
-  <p>A skilled probate agent understands that how you price the property affects both the sale price and the overbid dynamics at the court confirmation hearing. Pricing at exactly 90% of appraised value can attract buyers who are aware that overbidding at the court hearing could increase the price, some buyers discount their offer knowing they may be overbid. Pricing closer to full market value signals to buyers that the property is properly priced and may reduce the overbid risk.</p>
-  <p>Your fiduciary duties call for a prudent, well-documented decision, and sale price is an important factor. Work with your probate agent to develop a pricing strategy that is informed by both the 90% floor and current market conditions.</p>
+  <p>Compare recent local sales, the property's condition, costs and offers. In confirmation cases the court examines efforts to obtain the best reasonably attainable price (<a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=10310">§10310</a>).</p>
+  <p>Document pricing decisions and market evidence. Work with the agent and counsel to select a strategy suited to the estate, not one that assumes overbids or higher prices are guaranteed.</p>
 
   <h2 id="court-confirmation">The Court Confirmation <em>Process</em></h2>
 
-  <p>For probate sales that do not proceed under IAEA authority, the court must confirm the sale before it can close. This is one of the most distinctive and misunderstood aspects of California probate real estate.</p>
+  <p>Estate real property sales generally require confirmation when full independent authority does not apply or court supervision is otherwise required. Review applicable orders and <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=10501">§10501</a>.</p>
 
   <h3>Filing the Petition for Court Confirmation</h3>
-  <p>After you accept an offer, your probate attorney files a petition for court confirmation of the sale. The petition includes: the accepted offer price, the buyer's identity and qualifications, the terms of the sale, and a request that the court confirm the sale at the hearing. The court sets a hearing date, typically 4 to 8 weeks after filing.</p>
+  <p>The representative reports the sale and petitions for confirmation before title passes; hearing timing varies. Publication of notice of sale may also be required before the sale under <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=10300">§10300</a>, subject to exceptions. Estate counsel can coordinate the applicable procedure.</p>
 
   <h3>Notice Requirements</h3>
-  <p>At least 15 days before the court confirmation hearing, notice must be mailed to all heirs and beneficiaries and to the buyer. This notice informs them of the hearing date, the accepted sale price, and their right to appear at the hearing and submit overbids.</p>
+  <p>Notice of the confirmation hearing must be given to the persons required by statute, including the proposed purchaser, and any required posting must be completed. Coordinate service, timing and posting with counsel.</p>
 
   <h3>The Hearing</h3>
-  <p>At the court confirmation hearing, the judge reviews the proposed sale. If no overbid is submitted and the terms are reasonable, the court confirms the sale and issues an Order Confirming Sale of Real Property. This order authorizes you to close escrow. After the hearing, the sale proceeds on a standard real estate closing timeline.</p>
+  <p>The court considers applicable statutory conditions, pricing efforts, objections and qualifying overbids. If confirmed, the order permits the transaction to proceed subject to its terms and escrow requirements; timing varies.</p>
 
   <h2 id="overbid">The Overbid Process, <em>Explained in Detail</em></h2>
 
-  <p>The overbid process is California's mechanism for ensuring that probate property achieves fair market value through open competition at the court confirmation hearing. Understanding it thoroughly, and communicating it clearly to your buyer, is essential.</p>
+  <p>The overbid process permits competing qualifying offers at a court confirmation hearing. It does not guarantee a particular price or outcome.</p>
 
   <h3>Who Can Overbid</h3>
-  <p>Any member of the public can appear at the court confirmation hearing and submit an overbid on the property. They do not need to have submitted an offer during the listing period. They do not need prior approval from the court or the executor. Anyone who shows up at the hearing with the minimum deposit and the ability to meet the minimum overbid is eligible to participate.</p>
+  <p>A responsible bidder may submit a qualifying written offer at the hearing in compliance with the law and applicable court requirements (<a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=10311">§10311</a>).</p>
 
   <h3>The Minimum Overbid Formula</h3>
-  <p>The minimum first overbid is calculated as follows: the accepted offer price plus the greater of $500 or 10% of the first $10,000 of the accepted price plus 5% of the balance above $10,000.</p>
-  <p>For example: if the accepted offer is $950,000, the minimum overbid is $950,000 + $500 + (($950,000 - $10,000) × 5%) = $950,000 + $500 + $47,000 = $997,500.</p>
-  <p>After the first overbid, subsequent overbids proceed in increments set by the judge, typically $5,000 to $10,000 for higher-value properties.</p>
+  <p>Under <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=10311">§10311</a>, the initial qualifying overbid generally must equal at least the original bid plus 10% of the first $10,000 and 5% of the balance of the original bid.</p>
+  <p>Example: for a $950,000 original bid, $1,000 + $47,000 = $48,000 additional, or a minimum qualifying bid of $998,000.</p>
+  <p>Confirm later bidding increments and the applicable procedure with the court and estate counsel.</p>
 
   <h3>The Deposit Requirement</h3>
-  <p>An overbidder must present a cashier's check for 10% of the minimum overbid amount at the hearing. This demonstrates financial seriousness and is the deposit that will be applied to the purchase if the overbidder wins. The deposit of the losing bidder is returned at the close of the hearing.</p>
+  <p>Confirm any deposit or payment requirements, accepted forms of payment and deposit treatment with the court and estate counsel. They are not uniformly fixed statewide.</p>
 
   <h3>What Happens if There is an Overbid</h3>
-  <p>If one or more overbids are submitted, the judge conducts an open auction in the courtroom between the original buyer and all overbidders. Participants bid in the increments set by the judge until only one bidder remains. The court confirms the sale to the highest bidder. The original buyer who loses the overbid gets their deposit returned. The winning overbidder enters a purchase contract at the court-confirmed price.</p>
+  <p>Subject to statutory requirements and exceptions, the court ordinarily confirms the highest qualifying offer, but it may decline that offer and order a new sale. Different credit or cash terms may require the personal representative's approval (<a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=10311">§10311</a>). Deposits and closing follow the agreed terms and court instructions.</p>
 
   <h3>Strategic Implications for the Estate</h3>
-  <p>The overbid process can result in the estate receiving significantly more than the originally accepted offer, which benefits the beneficiaries. A well-priced property that generates buyer interest before the hearing sometimes results in overbid competition that drives the price well above the listed amount. Your probate agent's experience with managing this dynamic is a meaningful factor in agent selection.</p>
+  <p>An overbid can increase the estate's sale proceeds but is not assured. Ask the agent how they explain the procedure to buyers and handle court-specific requirements.</p>
 
   <div class="callout">
     <div class="callout-title">Advise Your Buyer</div>
-    <p>Buyers purchasing probate property must understand the overbid process before they submit an offer. A buyer who is unaware that their accepted offer may be overbid at the court hearing can feel blindsided, and may walk away. Transparent communication with buyers about the probate process is both an ethical obligation and a practical necessity for keeping transactions together.</p>
+    <p>Explain the possibility of an overbid and any confirmation contingencies to prospective buyers before they commit, so they understand the possible outcomes.</p>
   </div>
 
-  <h2 id="iaea-sale">Selling Under IAEA, <em>The Faster Path</em></h2>
+  <h2 id="iaea-sale">Selling Under <em>Full IAEA Authority</em></h2>
 
-  <p>If you have full IAEA authority, you can sell estate real property through a significantly simpler process that avoids court confirmation entirely.</p>
+  <p>Full IAEA authority may allow sale without ordinary court confirmation, subject to <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=10501">§10501</a> and other statutory requirements.</p>
 
   <h3>The IAEA Notice Process</h3>
-  <p>After accepting an offer under IAEA authority, you send a Notice of Proposed Action to the persons entitled to notice under Probate Code §§10580-10592. The notice describes the proposed sale, the buyer, the price, and the key terms, and states the date the action will be taken, at least 15 days out. If no one timely objects in writing, escrow can close on the normal timeline. If a person entitled to notice objects, you generally may not proceed on the notice alone and may modify or abandon the sale or seek court authorization.</p>
+  <p>When required, provide a Notice of Proposed Action to persons entitled to notice under Probate Code <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=10580">§10580</a>–<a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=10592">§10592</a>. The notice includes material sale terms and broker compensation and generally must be given at least 15 days before the specified action date. Written consent or waiver may remove the notice requirement for that person. A qualifying written objection delivered to the personal representative before the later of the specified date or actual action, or a restraining order, can require court procedure if the representative proceeds. Consult estate counsel before committing.</p>
 
   <h3>IAEA vs. Court Confirmation, The Timeline Comparison</h3>
-  <table>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="IAEA versus court confirmation"><table>
     <thead><tr><th>Step</th><th>Court Confirmation</th><th>IAEA</th></tr></thead>
     <tbody>
-      <tr><td>After offer accepted</td><td>File petition for confirmation (1-2 weeks)</td><td>Send Notice of Proposed Action (immediately)</td></tr>
-      <tr><td>Waiting period</td><td>Court hearing 4-8 weeks after filing</td><td>15-day notice period</td></tr>
-      <tr><td>Risk of change</td><td>Overbid at hearing can change buyer and price</td><td>Heir objection can require court confirmation</td></tr>
-      <tr><td>Close after confirmation</td><td>Standard 30-45 day escrow</td><td>Standard 30-45 day escrow</td></tr>
-      <tr><td>Total additional time</td><td>2-4 months beyond standard sale</td><td>2-4 weeks beyond standard sale</td></tr>
+      <tr><td>After offer accepted</td><td>Report sale and petition for confirmation</td><td>Give required notice or obtain applicable consents or waivers</td></tr>
+      <tr><td>Waiting period</td><td>Court hearing date varies</td><td>At least 15 days from required notice to stated action date, subject to waiver or consent</td></tr>
+      <tr><td>Risk of change</td><td>Qualifying overbids or objections may affect sale</td><td>Qualifying objection or restraining order may require court procedure</td></tr>
+      <tr><td>Closing</td><td>After confirmation and escrow conditions</td><td>After applicable notice and other requirements</td></tr>
+      <tr><td>Total additional time</td><td>Varies by court and transaction</td><td>May avoid separate confirmation hearing; timing varies</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h2 id="choosing-agent">Choosing the Right <em>Probate Real Estate Agent</em></h2>
 
-  <p>The selection of your real estate agent is itself a fiduciary decision in a probate administration. Choosing an agent without demonstrated probate experience because they are convenient, familiar, or less expensive is not fulfilling your obligation to maximize estate value.</p>
+  <p>Consider documented relevant experience, services, marketing plan, references and negotiable commissions. Choose an agent prudently based on the estate's needs.</p>
 
   <h3>What Differentiates a Probate Agent</h3>
-  <p>A genuine probate specialist understands the 90% pricing rule and knows how to set prices strategically within it. They know the local court's procedures and timelines. They have experience communicating with probate attorneys and understand how to keep the transaction moving within the court's timeline constraints. They know how to advise buyers about the overbid process honestly. And critically, they know how to manage buyer expectations through an escrow period that may be 2-3 times longer than a standard sale.</p>
+  <p>Ask about relevant estate property sale experience, local market and court procedures, pricing, communication with counsel and managing transaction-specific deadlines.</p>
 
   <h3>Questions to Ask a Potential Probate Agent</h3>
-  <p>How many probate property sales have you completed in this county in the past 12 months? Have you worked with the probate court in this county before? How do you handle buyers who are unfamiliar with the court confirmation process? Can you provide references from executors or probate attorneys you have worked with? What is your approach to pricing when the referee's appraised value is significantly below current market value?</p>
+  <p>Ask how many probate property sales the agent has completed, which sale procedures they have handled, how they communicate with buyers and counsel, and how they approach pricing when the appraisal differs from current market value. If you are considering listing an estate property, <a href="/property-transition-assessment?src=executor-guide-agent&amp;intent=agent">request an introduction to a local agent</a>.</p>
 
   <h2 id="closing">Closing the <em>Probate Sale</em></h2>
 
-  <p>After court confirmation (or after the IAEA notice period expires without objection), escrow closes following standard California real estate procedures, with several additional documentation requirements.</p>
+  <p>Proceed with escrow when sale authority, any applicable confirmation or required notice process and transaction conditions are satisfied. Ask title and escrow to specify the documentation needed.</p>
 
   <h3>Documents Required</h3>
-  <p><strong>Order Confirming Sale.</strong> For court confirmation sales, the title company requires a certified copy of the Order Confirming Sale of Real Property before closing. Provide this promptly when received.</p>
-  <p><strong>Executor's Deed (Probate Grant Deed).</strong> You sign the grant deed as "Executor of the Estate of [Decedent's name], [Case Number]" rather than in your individual capacity. The title company prepares this deed.</p>
-  <p><strong>Preliminary Change of Ownership Report (PCOR).</strong> Filed with the county recorder at closing. For probate sales, Proposition 19 reassessment rules apply depending on the buyer's relationship to the deceased.</p>
+  <p><strong>Order Confirming Sale.</strong> In confirmation cases, title or escrow may require a certified confirmation order.</p>
+  <p><strong>Representative's deed.</strong> The personal representative signs in the correct representative capacity. Title, escrow and counsel can coordinate deed preparation.</p>
+  <p><strong>Preliminary Change of Ownership Report (PCOR).</strong> A PCOR or applicable alternative paperwork may be needed. Property tax reassessment and exclusions depend on the facts, including <a href="https://www.boe.ca.gov/prop19/">Proposition 19</a> where applicable.</p>
 
   <h3>Distributing Sale Proceeds</h3>
-  <p>Sale proceeds are deposited into the estate's bank account. Do not distribute sale proceeds directly to heirs, they must flow through the estate account, be accounted for in the final accounting, and be subject to payment of remaining estate debts and expenses before distribution.</p>
+  <p>Escrow pays authorized closing charges and required payoffs and disburses remaining proceeds according to escrow instructions and legal requirements. Estate proceeds must be properly held and accounted for; distribute only when authorized after required obligations and reserves.</p>
 
   <h2 id="taxes">Estate and <em>Probate Taxes</em></h2>
 
-  <p>Probate administration involves multiple tax obligations that must be addressed before final distributions. As executor, you are personally responsible for ensuring these obligations are met.</p>
+  <p>The estate and the decedent may have separate federal and California tax filing obligations. Consult a qualified tax professional and record applicable deadlines.</p>
 
   <h3>The Decedent's Final Income Tax Return</h3>
-  <p>The deceased's final individual income tax return (Form 1040) covers January 1 of the year of death through the date of death. It is due April 15 of the following year, with extensions available. If the deceased was married, the surviving spouse may file a joint return for that year, consult a CPA about whether this is advantageous.</p>
+  <p>The decedent's final individual income tax return generally covers the period through the date of death and is ordinarily due on the next applicable annual filing deadline, subject to extensions and calendar rules. A surviving spouse may qualify to file jointly.</p>
 
   <h3>The Estate Income Tax Return</h3>
-  <p>During the probate administration, the estate is a separate taxable entity and must file its own income tax returns: Form 1041 (federal) and California Form 541 (state) for each year (or partial year) the estate has income. Estate income includes interest earned on estate accounts, rental income from estate property, and capital gains from the sale of estate assets.</p>
-  <p>The sale of estate real property generates the largest taxable event in most probate administrations. The estate pays capital gains tax on the difference between the sale price and the property's stepped-up basis (discussed below). Proper management of this calculation is critical and requires an experienced CPA.</p>
+  <p>A domestic estate generally files federal <a href="https://www.irs.gov/instructions/i1041">Form 1041</a> when gross income is at least $600 or it has a nonresident alien beneficiary. California <a href="https://www.ftb.ca.gov/file/personal/filing-situations/estates-and-trusts/">Form 541 filing requirements</a> differ.</p>
+  <p>A sale may generate gain or loss, generally the amount realized after allowable selling expenses minus adjusted tax basis. Estate or beneficiary reporting depends on applicable tax rules and distributions. Consult a tax professional.</p>
 
   <h3>Federal Estate Tax</h3>
-  <p>Federal estate tax applies to estates exceeding approximately $13.6 million per individual (2024, subject to change). For most California probate estates, the federal estate is below this threshold. However, California real estate values are high enough that multi-property estates can approach this threshold. If the gross estate may be taxable, a CPA or estate tax attorney should evaluate it promptly, the estate tax return (Form 706) is due nine months after the date of death.</p>
+  <p>Federal estate tax filing depends on year of death, gross estate, adjusted taxable gifts and other rules; portability can also warrant filing. <a href="https://www.irs.gov/instructions/i706">Form 706</a> is generally due nine months after death, subject to extension. Consult tax counsel promptly.</p>
 
   <h2 id="stepped-up">The Stepped-Up Basis <em>in Probate</em></h2>
 
-  <p>Just as in trust administration, the stepped-up basis is the most important tax concept for executors selling real property through probate. Understanding it, and taking full advantage of it, can save the estate (and ultimately the heirs) significant tax liability.</p>
+  <p>Inherited tax basis can affect the taxable gain or loss when an estate sells property.</p>
 
-  <p>When real property passes through a California probate estate, the estate's cost basis in the property is stepped up to the fair market value of the property on the date of death. This is the same rule that applies to trust property. The probate referee's appraised value typically establishes this stepped-up basis, which is why it matters for tax purposes even if the property sells for more than the appraised value.</p>
+  <p>Inherited property's basis generally reflects fair market value at death, subject to applicable exceptions, alternate valuation where applicable and other adjustments. A probate referee appraisal can support but does not automatically establish federal tax basis. See <a href="https://www.irs.gov/publications/p551">IRS Publication 551</a>.</p>
 
-  <p>If the property appraises at $1,500,000 on the date of death and sells for $1,550,000 six months later, the estate's taxable capital gain is approximately $50,000, not the $1,465,000 that would have been taxable if the original purchase price of $35,000 were used as the basis. The stepped-up basis can reduce the estate's tax liability by hundreds of thousands of dollars on a highly appreciated California property.</p>
+  <p>For example, assume an inherited adjusted basis of $1,500,000 and sale for $1,550,000. Before selling expenses and other adjustments, the gain is $50,000. Actual tax reporting depends on the specific facts.</p>
 
   <h2 id="fees">Executor and Attorney Fees <em>in California</em></h2>
 
-  <p>California law sets executor and attorney fees by statute, based on the gross value of the estate. These are among the most misunderstood aspects of California probate.</p>
+  <p>California sets ordinary personal representative and attorney compensation by statute, based on estate value accounted for and subject to court approval (<a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=10800">§10800</a>, <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=10810">§10810</a>).</p>
 
   <h3>The Statutory Fee Schedule</h3>
-  <table>
-    <thead><tr><th>Estate Gross Value</th><th>Fee Percentage</th><th>Cumulative Fee</th></tr></thead>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Ordinary probate compensation schedule"><table>
+    <thead><tr><th>Estate value accounted for</th><th>Fee percentage</th><th>Cumulative fee</th></tr></thead>
     <tbody>
       <tr><td>First $100,000</td><td>4%</td><td>$4,000</td></tr>
       <tr><td>Next $100,000</td><td>3%</td><td>$7,000</td></tr>
       <tr><td>Next $800,000</td><td>2%</td><td>$23,000</td></tr>
       <tr><td>Next $9,000,000</td><td>1%</td><td>$113,000</td></tr>
-      <tr><td>Above $10,000,000</td><td>0.5%</td><td>Varies</td></tr>
+      <tr><td>Next $15,000,000</td><td>0.5%</td><td>$188,000</td></tr>
+      <tr><td>Above $25,000,000</td><td>Reasonable amount set by court</td><td>Varies</td></tr>
     </tbody>
-  </table>
-  <p>Both the executor and the attorney are each entitled to this full fee schedule, separately. On a $1,000,000 estate, both the executor and the attorney can each claim $23,000, for a combined statutory fee of $46,000.</p>
+  </table></div>
+  <p>At $1,000,000 of qualifying estate value, the ordinary schedule computes $23,000 for the representative and $23,000 for the attorney separately, if approved. Extraordinary compensation may be approved separately; actual charges may vary.</p>
 
-  <h3>Gross Value, Not Net</h3>
-  <p>The statutory fees are calculated on the <em>gross value</em> of the estate, not the net. If the estate includes a home worth $1,500,000 with a $500,000 mortgage, the statutory fees are calculated on $1,500,000, not the $1,000,000 net equity. This means statutory fees on heavily mortgaged properties can consume a significant portion of the actual equity.</p>
+  <h3>Value Accounted For, Not Net Equity</h3>
+  <p>The statutory compensation base is the inventory appraisal plus gains above appraised value on sales and other receipts, less losses below appraisal on sales, without deduction for encumbrances or other estate property obligations.</p>
 
   <h3>Extraordinary Fees</h3>
-  <p>In addition to statutory fees, executors and attorneys can petition the court for extraordinary compensation for services beyond the normal scope of administration, contested claims, tax audits, litigation, and similar complications. These extraordinary fees must be approved by the court and documented with detailed time records.</p>
+  <p>The representative and attorney may request extraordinary compensation for qualifying additional services, subject to court approval and applicable documentation requirements.</p>
 
   <h2 id="accounting">The Final <em>Accounting</em></h2>
 
-  <p>Before the court approves final distribution, the executor must file a final accounting with the probate court. This accounting is a complete financial statement of the entire estate administration, every dollar that came in and every dollar that went out.</p>
+  <p>A final account generally precedes final distribution unless legally waived or another statutory exception applies.</p>
 
   <h3>What the Accounting Includes</h3>
-  <p>The final accounting includes: all assets received by the estate (inventory and appraised values), all income earned during the administration (interest, rent, and gains from asset sales), all expenses paid (attorney fees, executor fees, taxes, insurance, maintenance, and all other costs), all prior distributions if any, and the proposed final distribution to each heir.</p>
+  <p>The account generally records estate assets, receipts, disbursements, gains or losses, and proposed distributions. Consult counsel about the required form and supporting detail.</p>
 
   <h3>Waiver of Accounting</h3>
-  <p>All heirs can sign a written waiver of the formal accounting, acknowledging that they have received sufficient information and consenting to the proposed distribution without a formal court-filed accounting. This is common in uncontested estates and saves time and cost. However, even with a waiver, you should provide each heir with a clear written statement showing what the estate received, what it spent, and what each heir will receive.</p>
+  <p>Under <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&amp;sectionNum=10954">§10954</a>, an account may be waived or acknowledged by persons entitled to distribution as specified by statute. A final report of administration remains required even when the account is waived.</p>
 
   <h2 id="distribution">Final Distribution and <em>Closing the Estate</em></h2>
 
-  <p>After the accounting is approved and all obligations are satisfied, the court issues an Order for Final Distribution authorizing you to distribute the estate's remaining assets to heirs according to the will (or California intestate succession law if there is no will).</p>
+  <p>Follow the court's final distribution order and applicable obligations, reserve and accounting requirements.</p>
 
   <h3>Making the Distributions</h3>
-  <p>Distribute assets precisely as specified in the court's order. For cash distributions, transfer funds from the estate account to each heir. For distributions of personal property, document the transfer with a signed receipt. After all distributions are made, obtain a signed receipt and release from each heir acknowledging receipt of their full distribution.</p>
+  <p>Distribute assets as specified in the court's order. Document transfers with receipts of actual receipt; do not require an unconditional release or a receipt before delivery.</p>
 
   <h3>Filing for Discharge</h3>
-  <p>After all distributions are made, file a petition for discharge with the court. The court issues an Order of Final Discharge, formally releasing you from your duties and obligations as executor. This order is the official end of the probate administration.</p>
-  <p>Retain all estate records, every document, every correspondence, every tax return, every bank statement, for at least seven years after the estate closes. Challenges to estate administration can arise long after the fact, and your records are your protection.</p>
+  <p>After satisfying the order and applicable requirements, file the appropriate discharge documents and obtain the court's discharge.</p>
+  <p>Retain estate records as advised by counsel and tax professionals; retention periods vary with the applicable claims, filing and administration requirements.</p>
 
   <h2 id="mistakes">Common Executor Mistakes, <em>and How to Avoid Them</em></h2>
 
-  <table>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Common executor mistakes"><table>
     <thead><tr><th>Mistake</th><th>Consequence</th><th>Prevention</th></tr></thead>
     <tbody>
-      <tr><td>Not requesting IAEA authority at first hearing</td><td>All major transactions require court confirmation; months of added time</td><td>Always request IAEA in the initial petition</td></tr>
-      <tr><td>Waiting too long to list the property</td><td>Carrying costs accumulate; longer timeline; potential breach of duty</td><td>List as soon as Letters Testamentary are issued</td></tr>
-      <tr><td>Failing to advise buyer about overbid process</td><td>Buyer walks away when they learn about it later</td><td>Disclose the process before offer is submitted</td></tr>
-      <tr><td>Using wrong agent, no probate experience</td><td>Pricing errors, missed deadlines, buyer selection mistakes</td><td>Specifically select agent with probate experience</td></tr>
-      <tr><td>Distributing assets before paying creditors</td><td>Personal liability for executor</td><td>Wait for creditor claim period to expire</td></tr>
-      <tr><td>Missing tax return deadlines</td><td>Penalties and interest; personal liability</td><td>Hire CPA immediately; calendar all deadlines</td></tr>
-      <tr><td>Not getting heir receipts at distribution</td><td>Later claims of incomplete distribution</td><td>Always get signed receipts before distributing</td></tr>
-      <tr><td>Accepting below-market offer without documentation</td><td>Breach of fiduciary duty; heir claims</td><td>Get appraisal; document all pricing decisions</td></tr>
-      <tr><td>Commingling estate and personal funds</td><td>Personal liability; accounting complications</td><td>Open separate estate account immediately</td></tr>
+      <tr><td>Assuming IAEA authority</td><td>Sale procedure may be incorrect</td><td>Verify Letters and orders with counsel</td></tr>
+      <tr><td>Listing before readiness</td><td>Authority, title, occupancy or expense problems</td><td>Assess timing and permissions before listing</td></tr>
+      <tr><td>Failing to explain possible overbids</td><td>Buyer confusion or delay</td><td>Explain the process before the offer is submitted</td></tr>
+      <tr><td>Not reviewing agent experience</td><td>Pricing or procedure problems</td><td>Evaluate relevant experience, services and terms</td></tr>
+      <tr><td>Premature distribution</td><td>Liability or insufficient reserves</td><td>Follow court, creditor and reserve requirements</td></tr>
+      <tr><td>Missing tax deadlines</td><td>Possible penalties and interest</td><td>Consult a tax professional and calendar deadlines</td></tr>
+      <tr><td>Missing receipts</td><td>Disputes about delivery</td><td>Obtain documentation after transfers</td></tr>
+      <tr><td>Unsupported price</td><td>Disputes or missed value</td><td>Document market evidence and offer comparisons</td></tr>
+      <tr><td>Commingling estate and personal funds</td><td>Liability or accounting problems</td><td>Maintain estate funds separately as required</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h2 id="faq">Frequently Asked <em>Questions</em></h2>
 
   <div class="faq-list">
     <div class="faq-item">
-      <div class="faq-q">Can an executor sell estate property before probate is complete? <span class="faq-arrow">▾</span></div>
-      <div class="faq-a">Yes, you can list the property and accept an offer at any time after you have Letters Testamentary. You cannot close escrow until the court confirms the sale (for court confirmation cases) or the IAEA notice period expires without objection (for IAEA cases). Listing early is strongly recommended, it shortens the overall timeline and reduces carrying costs.</div>
+      <button class="faq-q" type="button" aria-expanded="false" aria-controls="executor-faq-1">Can an executor sell estate property before probate is complete? <span class="faq-arrow" aria-hidden="true">▾</span></button>
+      <div class="faq-a" id="executor-faq-1">Often yes, once authorized. Listing and sale timing depend on the Letters, court restrictions and estate circumstances. Confirmation or the applicable full-IAEA procedure and other conditions may be needed before closing.</div>
     </div>
     <div class="faq-item">
-      <div class="faq-q">What is the difference between an executor and a trustee? <span class="faq-arrow">▾</span></div>
-      <div class="faq-a">An executor manages assets passing through a will under court supervision in a probate proceeding. A trustee manages assets held in a living trust without court involvement. Trust administration is generally faster, less expensive, and more private than probate. Both roles involve fiduciary duties to beneficiaries, but the procedural framework and legal requirements differ significantly.</div>
+      <button class="faq-q" type="button" aria-expanded="false" aria-controls="executor-faq-2">What is the difference between an executor and a trustee? <span class="faq-arrow" aria-hidden="true">▾</span></button>
+      <div class="faq-a" id="executor-faq-2">A court-appointed personal representative manages a probate estate after Letters issue; an authorized acting trustee manages trust assets under trust terms and law, often without routine court confirmation. Both have fiduciary duties, but authority and procedure differ.</div>
     </div>
     <div class="faq-item">
-      <div class="faq-q">How long does California probate take? <span class="faq-arrow">▾</span></div>
-      <div class="faq-a">A straightforward, uncontested California probate typically takes 9 to 18 months from filing to final distribution. The property sale can often close within 6-9 months of filing if the process moves efficiently. Complex estates, contested wills, and court backlogs can extend the timeline significantly. Using IAEA authority where available reduces the timeline by 2-4 months compared to court confirmation sales.</div>
+      <button class="faq-q" type="button" aria-expanded="false" aria-controls="executor-faq-3">How long does California probate take? <span class="faq-arrow" aria-hidden="true">▾</span></button>
+      <div class="faq-a" id="executor-faq-3">The sale and final administration are distinct. Timing depends on the court calendar, authority, required notices, property condition, title, claims, taxes and disputes. Full IAEA may avoid a confirmation hearing if its conditions are met.</div>
     </div>
     <div class="faq-item">
-      <div class="faq-q">What is the minimum overbid in a California probate sale? <span class="faq-arrow">▾</span></div>
-      <div class="faq-a">The minimum first overbid is the accepted offer price plus the greater of $500 or 10% of the first $10,000 of the accepted price plus 5% of the balance. For example, on an accepted offer of $900,000, the minimum overbid is approximately $945,500. Subsequent overbids proceed in increments set by the judge at the hearing.</div>
+      <button class="faq-q" type="button" aria-expanded="false" aria-controls="executor-faq-4">What is the minimum overbid in a California probate sale? <span class="faq-arrow" aria-hidden="true">▾</span></button>
+      <div class="faq-a" id="executor-faq-4">The initial qualifying overbid generally adds 10% of the first $10,000 and 5% of the remainder of the original bid. On $900,000, that is $1,000 + $44,500 = $45,500 additional, or $945,500 total. Other requirements and statutory exceptions apply.</div>
     </div>
     <div class="faq-item">
-      <div class="faq-q">Can an heir buy estate property in probate? <span class="faq-arrow">▾</span></div>
-      <div class="faq-a">Yes, but with significant caveats. The purchase must be at fair market value established by independent appraisal. All other heirs must be notified and given the opportunity to object. The executor has a conflict of interest if they are related to the purchasing heir. Court confirmation is typically required regardless of whether IAEA authority has been granted. This is a situation that requires careful handling by an experienced probate attorney.</div>
+      <button class="faq-q" type="button" aria-expanded="false" aria-controls="executor-faq-5">Can an heir buy estate property in probate? <span class="faq-arrow" aria-hidden="true">▾</span></button>
+      <div class="faq-a" id="executor-faq-5">Potentially. The applicable process depends on sale authority, the purchase terms, the purchaser's relationship to the representative or estate attorney, fair pricing, conflicts and statutory requirements. A sale to the representative or their attorney has special court-supervision rules and exceptions under Probate Code §10501. Discuss the proposed sale with estate counsel.</div>
     </div>
     <div class="faq-item">
-      <div class="faq-q">What does it cost to find a probate agent through Wolf Allies? <span class="faq-arrow">▾</span></div>
-      <div class="faq-a">Nothing. Wolf Allies is completely free to executors and estates. Wolf Allies does not charge you a separate referral fee. If a transaction closes, Wolf Allies may receive a referral fee from the participating broker under a broker-to-broker referral agreement. Real estate commissions remain negotiable between you and your agent.</div>
+      <button class="faq-q" type="button" aria-expanded="false" aria-controls="executor-faq-6">What does it cost to find a probate agent through Wolf Allies? <span class="faq-arrow" aria-hidden="true">▾</span></button>
+      <div class="faq-a" id="executor-faq-6">Wolf Allies charges no separate referral fee. The participating broker may pay a referral fee under a broker-to-broker agreement if a transaction closes. Real estate commissions are negotiable, subject to applicable court requirements.</div>
     </div>
   </div>
 
@@ -629,10 +637,10 @@
 
 <aside class="sidebar">
   <div class="form-card" id="connect">
-    <h2 class="form-title">Need a<br>specialist?</h2>
+    <h2 class="form-title">Selling estate property?</h2>
     <p class="form-subtitle">No separate referral fee. Brokerage fees are negotiable.</p>
-    <p class="form-subtitle">Tell us a bit about your situation and we'll match you with the right specialist and a personalized recommendation.</p>
-    <a href="/property-transition-assessment?src=executor-guide-sidebar" class="btn-submit" style="display:block;text-align:center;text-decoration:none;">Get My Recommendation →</a>
+    <p class="form-subtitle">Request an introduction to a local real estate agent who reports relevant experience. William reviews your request first; introductions depend on local availability.</p>
+    <a href="/property-transition-assessment?src=executor-guide-sidebar&amp;intent=agent" class="btn-submit" style="display:block;text-align:center;text-decoration:none;">Request an agent introduction →</a>
     <p class="form-privacy">🔒 Not a law firm. Submitting does not create an attorney-client relationship.</p>
   </div>
 
@@ -666,7 +674,7 @@
 </footer>
 
 <script>
-  document.querySelectorAll('.faq-q').forEach(q => { q.addEventListener('click', () => q.parentElement.classList.toggle('open')); });
+  document.querySelectorAll('.faq-q').forEach(q => { q.addEventListener('click', () => { const open = q.parentElement.classList.toggle('open'); q.setAttribute('aria-expanded', String(open)); }); });
   window.addEventListener('scroll', () => { document.querySelector('nav').style.boxShadow = window.scrollY > 50 ? '0 2px 20px rgba(26,26,24,0.08)' : 'none'; });
 
   const capturedChecklistContacts = new Set();
